@@ -1,0 +1,3624 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Journey to Antiquities — Chris & Casey</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=DM+Sans:wght@300;400;500&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+
+/* ── RESET ─────────────────────────────────────────────── */
+* { margin:0; padding:0; box-sizing:border-box; }
+
+/* ── APP SHELL ─────────────────────────────────────────── */
+:root {
+  --navy: #0a1628;
+  --gold: #c9a84c;
+  --gold-pale: #f0e4c0;
+  --cream: #faf7f2;
+  --white: #ffffff;
+  --ink: #1a1a2e;
+  --muted: #7a7a9a;
+}
+
+body { font-family: 'DM Sans', sans-serif; background: var(--navy); color: var(--white); min-height: 100vh; }
+
+/* ── MASTER HERO ───────────────────────────────────────── */
+.master-hero {
+  background: linear-gradient(160deg, #0a1628 0%, #1a2e52 50%, #0d1f3c 100%);
+  padding: 56px 24px 36px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+  border-bottom: 1px solid rgba(201,168,76,0.3);
+}
+.master-hero::before {
+  content:'';
+  position:absolute; top:-50%; left:-50%; width:200%; height:200%;
+  background: radial-gradient(ellipse at center, rgba(201,168,76,0.06) 0%, transparent 60%);
+  pointer-events:none;
+}
+.ship-icon { font-size:40px; margin-bottom:12px; }
+.master-hero h1 {
+  font-family:'Cormorant Garamond', serif;
+  font-size:38px; font-weight:300; letter-spacing:2px;
+  color:var(--gold-pale); line-height:1.2; margin-bottom:8px;
+}
+.master-hero h1 em { font-style:italic; color:var(--gold); }
+.hero-sub { font-size:11px; letter-spacing:4px; text-transform:uppercase; color:var(--muted); margin-top:6px; }
+.booking-badge {
+  display:inline-flex; align-items:center; gap:8px;
+  background:rgba(201,168,76,0.1); border:1px solid rgba(201,168,76,0.3);
+  border-radius:20px; padding:6px 16px; margin-top:18px;
+  font-size:11px; letter-spacing:2px; color:var(--gold); text-transform:uppercase;
+}
+
+/* ── TOP NAV (section selector) ────────────────────────── */
+.top-nav {
+  display:flex; overflow-x:auto;
+  background:rgba(0,0,0,0.4);
+  border-bottom:1px solid rgba(201,168,76,0.2);
+  padding:0 8px;
+  scrollbar-width:none;
+}
+.top-nav::-webkit-scrollbar { display:none; }
+.top-nav-btn {
+  flex-shrink:0; background:none; border:none;
+  border-bottom:2px solid transparent;
+  color:rgba(255,255,255,0.4);
+  font-family:'DM Sans', sans-serif;
+  font-size:11px; font-weight:500;
+  letter-spacing:1.5px; text-transform:uppercase;
+  padding:16px 18px; cursor:pointer;
+  transition:all 0.2s; white-space:nowrap;
+}
+.top-nav-btn.active { color:var(--gold); border-bottom-color:var(--gold); }
+
+/* ── SECTION PANELS ─────────────────────────────────────── */
+.app-panel { display:none; }
+.app-panel.active { display:block; }
+
+/* ── TRIP GUIDE PANEL ───────────────────────────────────── */
+.trip-panel { background: var(--navy); }
+
+  :root {
+    --navy: #0a1628;
+    --gold: #c9a84c;
+    --gold-light: #e8d5a3;
+    --cream: #f5f0e8;
+    --white: #ffffff;
+    --text: #1a2540;
+    --muted: #6b7a99;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Montserrat', sans-serif;
+    background: var(--navy);
+    color: var(--white);
+    min-height: 100vh;
+  }
+
+  /* HERO */
+  .hero {
+    background: linear-gradient(160deg, #0a1628 0%, #1a2e52 50%, #0d1f3c 100%);
+    padding: 60px 24px 40px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+    border-bottom: 1px solid rgba(201,168,76,0.3);
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(ellipse at center, rgba(201,168,76,0.06) 0%, transparent 60%);
+    pointer-events: none;
+  }
+
+  .ship-icon { font-size: 40px; margin-bottom: 12px; }
+
+  .hero h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 38px;
+    font-weight: 300;
+    letter-spacing: 2px;
+    color: var(--gold-light);
+    line-height: 1.2;
+  }
+
+  .hero h1 em {
+    font-style: italic;
+    color: var(--gold);
+  }
+
+  .hero-sub {
+    font-size: 11px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-top: 10px;
+  }
+
+  .booking-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(201,168,76,0.1);
+    border: 1px solid rgba(201,168,76,0.3);
+    border-radius: 20px;
+    padding: 6px 16px;
+    margin-top: 20px;
+    font-size: 11px;
+    letter-spacing: 2px;
+    color: var(--gold);
+    text-transform: uppercase;
+  }
+
+  /* NAV TABS */
+  .nav-tabs {
+    display: flex;
+    overflow-x: auto;
+    background: rgba(255,255,255,0.03);
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+    padding: 0 8px;
+    scrollbar-width: none;
+  }
+  .nav-tabs::-webkit-scrollbar { display: none; }
+
+  .tab-btn {
+    flex-shrink: 0;
+    background: none;
+    border: none;
+    color: var(--muted);
+    font-family: 'Montserrat', sans-serif;
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 16px 14px;
+    cursor: pointer;
+    border-bottom: 2px solid transparent;
+    transition: all 0.2s;
+    white-space: nowrap;
+  }
+
+  .tab-btn.active {
+    color: var(--gold);
+    border-bottom-color: var(--gold);
+  }
+
+  /* SECTIONS */
+  .section { display: none; padding: 24px 20px; }
+  .section.active { display: block; }
+
+  /* CARDS */
+  .card {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 12px;
+    padding: 20px;
+    margin-bottom: 16px;
+  }
+
+  .card-gold {
+    border-color: rgba(201,168,76,0.25);
+    background: rgba(201,168,76,0.05);
+  }
+
+  .card-red {
+    border-color: rgba(220,80,80,0.3);
+    background: rgba(220,80,80,0.05);
+  }
+
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 26px;
+    font-weight: 300;
+    color: var(--gold-light);
+    margin-bottom: 20px;
+    letter-spacing: 1px;
+  }
+
+  .card-title {
+    font-size: 12px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 10px;
+  }
+
+  .card p, .card li {
+    font-size: 13px;
+    line-height: 1.7;
+    color: rgba(255,255,255,0.75);
+  }
+
+  .card ul { padding-left: 16px; }
+  .card li { margin-bottom: 4px; }
+
+  /* PORT DAYS */
+  .port-day {
+    border-left: 3px solid var(--gold);
+    padding-left: 16px;
+    margin-bottom: 24px;
+  }
+
+  .port-day-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 10px;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .port-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px;
+    font-weight: 400;
+    color: var(--white);
+  }
+
+  .port-date {
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-top: 2px;
+  }
+
+  .weather-badge {
+    background: rgba(255,255,255,0.06);
+    border-radius: 8px;
+    padding: 6px 12px;
+    font-size: 12px;
+    color: var(--gold-light);
+    text-align: right;
+    flex-shrink: 0;
+  }
+
+  .subsection {
+    margin-top: 12px;
+  }
+
+  .subsection-label {
+    font-size: 9px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 6px;
+  }
+
+  .tag {
+    display: inline-block;
+    font-size: 10px;
+    padding: 3px 10px;
+    border-radius: 12px;
+    margin: 3px 3px 3px 0;
+    letter-spacing: 1px;
+  }
+
+  .tag-free { background: rgba(80,180,100,0.15); color: #80d89a; border: 1px solid rgba(80,180,100,0.3); }
+  .tag-paid { background: rgba(201,168,76,0.15); color: var(--gold); border: 1px solid rgba(201,168,76,0.3); }
+  .tag-wine { background: rgba(180,80,120,0.15); color: #e8a0c0; border: 1px solid rgba(180,80,120,0.3); }
+  .tag-warning { background: rgba(220,80,80,0.15); color: #f0a0a0; border: 1px solid rgba(220,80,80,0.3); }
+
+  /* ALLERGY ALERT */
+  .allergy-alert {
+    background: rgba(220,80,80,0.08);
+    border: 1px solid rgba(220,80,80,0.25);
+    border-radius: 10px;
+    padding: 14px 16px;
+    margin-bottom: 16px;
+  }
+
+  .allergy-alert-title {
+    font-size: 10px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: #f0a0a0;
+    margin-bottom: 10px;
+  }
+
+  .allergy-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 6px;
+    font-size: 12px;
+    color: rgba(255,255,255,0.8);
+  }
+
+  .allergy-name { font-weight: 600; min-width: 60px; }
+
+  /* DIVIDER */
+  .divider {
+    border: none;
+    border-top: 1px solid rgba(255,255,255,0.07);
+    margin: 20px 0;
+  }
+
+  /* SUMMARY GRID */
+  .summary-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-bottom: 20px;
+  }
+
+  .summary-item {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 10px;
+    padding: 14px;
+  }
+
+  .summary-label {
+    font-size: 9px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 4px;
+  }
+
+  .summary-value {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 18px;
+    color: var(--gold-light);
+  }
+
+  /* WINE SECTION */
+  .wine-highlight {
+    background: linear-gradient(135deg, rgba(180,80,120,0.1), rgba(120,40,80,0.05));
+    border: 1px solid rgba(180,80,120,0.25);
+    border-radius: 12px;
+    padding: 18px;
+    margin-bottom: 16px;
+  }
+
+  /* SHOPPING LIST */
+  .shop-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 12px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+  }
+
+  .shop-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px;
+    color: var(--gold);
+    line-height: 1;
+    min-width: 28px;
+  }
+
+  .shop-name { font-size: 14px; font-weight: 500; margin-bottom: 3px; }
+  .shop-detail { font-size: 12px; color: var(--muted); }
+  .shop-price { font-size: 12px; color: var(--gold); margin-top: 3px; }
+
+  /* KEY DATES */
+  .date-item {
+    display: flex;
+    gap: 14px;
+    align-items: flex-start;
+    padding: 12px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+  }
+
+  .date-circle {
+    min-width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: rgba(201,168,76,0.1);
+    border: 1px solid rgba(201,168,76,0.3);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    font-size: 9px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--gold);
+    line-height: 1.2;
+    text-align: center;
+  }
+
+  .date-info-title { font-size: 13px; font-weight: 500; margin-bottom: 3px; }
+  .date-info-sub { font-size: 11px; color: var(--muted); }
+
+  /* BAR TABLE */
+  .bar-table { width: 100%; border-collapse: collapse; font-size: 12px; }
+  .bar-table th {
+    font-size: 9px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--gold);
+    padding: 8px 0;
+    text-align: left;
+    border-bottom: 1px solid rgba(201,168,76,0.2);
+  }
+  .bar-table td {
+    padding: 10px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+    color: rgba(255,255,255,0.75);
+    vertical-align: top;
+  }
+  .bar-table td:first-child { font-weight: 500; color: var(--white); padding-right: 12px; }
+
+  /* LANGUAGE CARDS */
+  .lang-card {
+    background: rgba(255,255,255,0.03);
+    border-radius: 10px;
+    padding: 14px;
+    margin-bottom: 10px;
+    border-left: 3px solid var(--gold);
+  }
+  .lang-country { font-size: 10px; letter-spacing: 2px; text-transform: uppercase; color: var(--gold); margin-bottom: 6px; }
+  .lang-phrase { font-size: 14px; font-style: italic; color: var(--white); margin-bottom: 2px; }
+  .lang-trans { font-size: 11px; color: var(--muted); }
+
+  /* FOOTER */
+  .footer {
+    text-align: center;
+    padding: 30px 20px;
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.2);
+    border-top: 1px solid rgba(255,255,255,0.06);
+  }
+
+
+/* ── EXCURSION PANELS ───────────────────────────────────── */
+.exc-panel { background: var(--cream); color: var(--ink); }
+.idx-panel { background: var(--cream); color: var(--ink); }
+
+  :root {
+    --ink: #1a1a2e;
+    --gold: #c9a84c;
+    --gold-pale: #f0e4c0;
+    --cream: #faf7f2;
+    --warm-white: #ffffff;
+    --muted: #7a7a9a;
+    --free-color: #3a7d5f;
+    --free-bg: rgba(58,125,95,0.08);
+    --pick-color: #c9a84c;
+    --pick-bg: rgba(201,168,76,0.08);
+    --paid-color: #4a5580;
+    --paid-bg: rgba(74,85,128,0.06);
+    --allergy-color: #c0392b;
+    --allergy-bg: rgba(192,57,43,0.07);
+    --border: rgba(26,26,46,0.1);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--ink);
+    min-height: 100vh;
+  }
+
+  /* HERO */
+  .hero {
+    background: var(--ink);
+    padding: 52px 24px 40px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+  }
+
+  .hero-eyebrow {
+    font-size: 10px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 12px;
+  }
+
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 32px;
+    font-weight: 400;
+    color: var(--warm-white);
+    line-height: 1.2;
+    margin-bottom: 8px;
+  }
+
+  .hero h1 em {
+    font-style: italic;
+    color: var(--gold-pale);
+  }
+
+  .hero-sub {
+    font-size: 13px;
+    color: rgba(255,255,255,0.45);
+    letter-spacing: 1px;
+  }
+
+  /* PORT TABS */
+  .port-tabs {
+    display: flex;
+    overflow-x: auto;
+    background: var(--ink);
+    padding: 0 16px;
+    gap: 0;
+    scrollbar-width: none;
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+  }
+  .port-tabs::-webkit-scrollbar { display: none; }
+
+  .port-tab {
+    flex-shrink: 0;
+    background: none;
+    border: none;
+    border-bottom: 2px solid transparent;
+    color: rgba(255,255,255,0.4);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    padding: 14px 16px;
+    cursor: pointer;
+    transition: all 0.2s;
+    white-space: nowrap;
+  }
+
+  .port-tab.active {
+    color: var(--gold);
+    border-bottom-color: var(--gold);
+  }
+
+  /* CONTENT */
+  .content {
+    max-width: 680px;
+    margin: 0 auto;
+    padding: 28px 20px 60px;
+  }
+
+  .port-section { display: none; }
+  .port-section.active { display: block; }
+
+  /* PORT HEADER */
+  .port-header {
+    margin-bottom: 24px;
+  }
+
+  .port-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 28px;
+    font-weight: 400;
+    color: var(--ink);
+    margin-bottom: 6px;
+  }
+
+  .port-meta {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+
+  .port-date {
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  .weather-tag {
+    font-size: 11px;
+    background: rgba(201,168,76,0.1);
+    border: 1px solid rgba(201,168,76,0.25);
+    color: var(--gold);
+    padding: 3px 10px;
+    border-radius: 20px;
+  }
+
+  /* SECTION LABELS */
+  .excursion-group {
+    margin-bottom: 28px;
+  }
+
+  .group-label {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 12px;
+    font-size: 10px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    font-weight: 500;
+  }
+
+  .group-label::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
+
+  .group-label.free { color: var(--free-color); }
+  .group-label.picks { color: var(--pick-color); }
+  .group-label.paid { color: var(--paid-color); }
+
+  /* EXCURSION CARDS */
+  .excursion-card {
+    border-radius: 12px;
+    margin-bottom: 10px;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    transition: box-shadow 0.2s;
+  }
+
+  .excursion-card:hover {
+    box-shadow: 0 4px 20px rgba(26,26,46,0.08);
+  }
+
+  .excursion-card.free { background: #eef7f2; border-color: rgba(58,125,95,0.3); }
+  .excursion-card.pick { background: #fdf6e3; border-color: rgba(201,168,76,0.4); }
+  .excursion-card.paid { background: var(--warm-white); }
+
+  /* CARD HEADER — clickable */
+  .card-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 16px;
+    cursor: pointer;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .card-badge {
+    flex-shrink: 0;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+  }
+
+  .free .card-badge { background: rgba(58,125,95,0.12); }
+  .pick .card-badge { background: rgba(201,168,76,0.15); }
+  .paid .card-badge { background: rgba(74,85,128,0.08); }
+
+  .card-title-wrap { flex: 1; min-width: 0; }
+
+  .card-name {
+    font-size: 15px;
+    font-weight: 600;
+    color: #0d0d1a;
+    line-height: 1.3;
+  }
+
+  .card-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    margin-top: 5px;
+  }
+
+  .tag {
+    font-size: 10px;
+    padding: 2px 8px;
+    border-radius: 10px;
+    letter-spacing: 0.5px;
+    font-weight: 500;
+  }
+
+  .tag-easy { background: rgba(58,125,95,0.1); color: #2d6b4a; }
+  .tag-moderate { background: rgba(201,150,40,0.12); color: #7a5a10; }
+  .tag-strenuous { background: rgba(180,60,60,0.1); color: #8a2020; }
+  .tag-duration { background: rgba(26,26,46,0.07); color: #444466; }
+  .tag-pick { background: rgba(201,168,76,0.15); color: #8a6a20; }
+  .tag-paid { background: rgba(74,85,128,0.1); color: var(--paid-color); }
+  .tag-allergy { background: var(--allergy-bg); color: var(--allergy-color); }
+  .tag-note { background: rgba(26,26,46,0.06); color: var(--muted); }
+
+  .chevron {
+    flex-shrink: 0;
+    width: 20px;
+    height: 20px;
+    color: var(--muted);
+    transition: transform 0.25s ease;
+  }
+
+  .excursion-card.open .chevron {
+    transform: rotate(180deg);
+  }
+
+  /* EXPANDED CONTENT */
+  .card-body {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.35s ease, padding 0.2s;
+  }
+
+  .excursion-card.open .card-body {
+    max-height: 600px;
+  }
+
+  .card-body-inner {
+    padding: 0 16px 16px;
+    border-top: 1px solid var(--border);
+    padding-top: 14px;
+  }
+
+  .card-desc {
+    font-size: 13px;
+    line-height: 1.7;
+    color: #222233;
+    margin-bottom: 12px;
+  }
+
+  .card-rec {
+    font-size: 12px;
+    font-weight: 500;
+    padding: 10px 14px;
+    border-radius: 8px;
+    line-height: 1.5;
+  }
+
+  .card-rec.rec-yes { background: rgba(58,125,95,0.08); color: var(--free-color); border-left: 3px solid var(--free-color); }
+  .card-rec.rec-pick { background: rgba(201,168,76,0.1); color: #8a6a20; border-left: 3px solid var(--gold); }
+  .card-rec.rec-skip { background: rgba(74,85,128,0.06); color: var(--muted); border-left: 3px solid #ccc; }
+  .card-rec.rec-consider { background: rgba(74,85,128,0.06); color: var(--paid-color); border-left: 3px solid var(--paid-color); }
+
+  .allergy-warning {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    margin-top: 10px;
+    padding: 10px 12px;
+    background: var(--allergy-bg);
+    border-radius: 8px;
+    font-size: 12px;
+    color: var(--allergy-color);
+    line-height: 1.5;
+  }
+
+  /* LEGEND */
+  .legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding: 16px 20px;
+    background: var(--ink);
+    font-size: 11px;
+    justify-content: center;
+  }
+
+  .legend-item {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    color: rgba(255,255,255,0.55);
+  }
+
+  .legend-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+
+
+  :root {
+    --ink: #1a1a2e;
+    --gold: #c9a84c;
+    --gold-pale: #f0e4c0;
+    --cream: #faf7f2;
+    --white: #ffffff;
+    --muted: #7a7a9a;
+    --free: #3a7d5f;
+    --pick: #c9a84c;
+    --paid: #4a5580;
+    --allergy: #c0392b;
+    --border: rgba(26,26,46,0.1);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--ink);
+    min-height: 100vh;
+  }
+
+  .hero {
+    background: var(--ink);
+    padding: 48px 24px 36px;
+    text-align: center;
+    border-bottom: 3px solid transparent;
+    border-image: linear-gradient(90deg, transparent, var(--gold), transparent) 1;
+  }
+
+  .hero-eye {
+    font-size: 10px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 10px;
+  }
+
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 30px;
+    font-weight: 400;
+    color: var(--white);
+    margin-bottom: 6px;
+  }
+
+  .hero h1 em { font-style: italic; color: var(--gold-pale); }
+
+  .hero-sub {
+    font-size: 12px;
+    color: rgba(255,255,255,0.4);
+    letter-spacing: 1px;
+    margin-bottom: 20px;
+  }
+
+  .hero-note {
+    font-size: 12px;
+    color: rgba(255,255,255,0.5);
+    background: rgba(255,255,255,0.06);
+    border-radius: 20px;
+    display: inline-block;
+    padding: 6px 16px;
+  }
+
+  /* LEGEND */
+  .legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    padding: 14px 20px;
+    background: rgba(26,26,46,0.96);
+    justify-content: center;
+  }
+
+  .legend-item {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 11px;
+    color: rgba(255,255,255,0.55);
+  }
+
+  .leg-dot {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+
+  /* CONTENT */
+  .content {
+    max-width: 680px;
+    margin: 0 auto;
+    padding: 28px 20px 60px;
+  }
+
+  /* STAT BAR */
+  .stat-bar {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 28px;
+  }
+
+  .stat {
+    flex: 1;
+    min-width: 80px;
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 12px;
+    text-align: center;
+  }
+
+  .stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 24px;
+    color: var(--gold);
+    line-height: 1;
+    margin-bottom: 4px;
+  }
+
+  .stat-label {
+    font-size: 10px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  /* PORT GROUP */
+  .port-group { margin-bottom: 32px; }
+
+  .port-header {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    margin-bottom: 14px;
+    padding-bottom: 10px;
+    border-bottom: 2px solid var(--gold);
+  }
+
+  .port-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    font-weight: 400;
+    color: var(--ink);
+  }
+
+  .port-date {
+    font-size: 11px;
+    color: var(--muted);
+    letter-spacing: 1px;
+  }
+
+  .port-count {
+    margin-left: auto;
+    font-size: 11px;
+    color: var(--muted);
+  }
+
+  /* EXCURSION ROW */
+  .exc-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 11px 14px;
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    margin-bottom: 7px;
+    cursor: pointer;
+    text-decoration: none;
+    color: var(--ink);
+    transition: all 0.15s ease;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .exc-row:hover, .exc-row:active {
+    background: #f5f0e8;
+    border-color: var(--gold);
+    transform: translateX(2px);
+  }
+
+  .exc-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+
+  .exc-dot.pick { background: var(--gold); }
+  .exc-dot.free { background: var(--free); }
+  .exc-dot.paid { background: rgba(74,85,128,0.4); }
+
+  .exc-name {
+    flex: 1;
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 1.3;
+  }
+
+  .exc-badges {
+    display: flex;
+    gap: 5px;
+    flex-shrink: 0;
+    align-items: center;
+  }
+
+  .badge {
+    font-size: 9px;
+    padding: 2px 7px;
+    border-radius: 8px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    white-space: nowrap;
+  }
+
+  .badge-pick { background: rgba(201,168,76,0.15); color: #8a6a10; }
+  .badge-free { background: rgba(58,125,95,0.12); color: var(--free); }
+  .badge-allergy { background: rgba(192,57,43,0.1); color: var(--allergy); }
+  .badge-easy { background: rgba(58,125,95,0.08); color: #2d6b4a; }
+  .badge-moderate { background: rgba(201,150,40,0.1); color: #7a5a10; }
+  .badge-strenuous { background: rgba(180,60,60,0.1); color: #8a2020; }
+
+  .exc-arrow {
+    color: var(--gold);
+    font-size: 14px;
+    flex-shrink: 0;
+  }
+
+  /* FILTER BAR */
+  .filter-bar {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 24px;
+  }
+
+  .filter-btn {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 1px;
+    padding: 7px 14px;
+    border-radius: 20px;
+    border: 1px solid var(--border);
+    background: var(--white);
+    color: var(--muted);
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+
+  .filter-btn.active, .filter-btn:hover {
+    background: var(--ink);
+    color: var(--gold);
+    border-color: var(--ink);
+  }
+
+  .exc-row.hidden { display: none; }
+
+  /* TOTAL COUNT */
+  .showing {
+    font-size: 11px;
+    color: var(--muted);
+    text-align: right;
+    margin-bottom: 16px;
+    letter-spacing: 1px;
+  }
+
+
+/* ── SHARED OVERRIDES ───────────────────────────────────── */
+.exc-panel .hero, .idx-panel .hero { display:none; }
+.exc-panel .legend, .idx-panel .legend { display:none; }
+.exc-panel .content, .idx-panel .content { padding-top: 24px; }
+
+</style>
+</head>
+<body>
+
+<!-- MASTER HERO -->
+<div class="master-hero">
+  <div class="ship-icon">🛳️</div>
+  <h1>Journey to <em>Antiquities</em></h1>
+  <div class="hero-sub">Chris & Casey Albrizio · Viking Mira · Dec 30, 2026 – Jan 6, 2027</div>
+  <div class="booking-badge">📋 Booking #8655249 · DV2 Cabin 6048</div>
+</div>
+
+<!-- TOP NAV -->
+<div class="top-nav">
+  <button class="top-nav-btn active" onclick="showPanel('trip')">🗺️ Trip Guide</button>
+  <button class="top-nav-btn" onclick="showPanel('index')">📋 Excursion List</button>
+  <button class="top-nav-btn" onclick="showPanel('exc')">🔍 Excursion Detail</button>
+</div>
+
+<!-- TRIP GUIDE PANEL -->
+<div id="panel-trip" class="app-panel trip-panel active">
+<div class="nav-tabs">
+  <button class="tab-btn active" onclick="showTab('overview')">Overview</button>
+  <button class="tab-btn" onclick="showTab('ports')">Ports</button>
+  <button class="tab-btn" onclick="showTab('food')">Food & Bites</button>
+  <button class="tab-btn" onclick="showTab('drinks')">Drinks</button>
+  <button class="tab-btn" onclick="showTab('onboard')">Onboard</button>
+  <button class="tab-btn" onclick="showTab('allergies')">Allergies</button>
+  <button class="tab-btn" onclick="showTab('shopping')">Shopping</button>
+  <button class="tab-btn" onclick="showTab('packing')">Packing</button>
+  <button class="tab-btn" onclick="showTab('dates')">Key Dates</button>
+</div>
+
+<!-- OVERVIEW -->
+<div id="tab-overview" class="section active">
+  <div class="section-title">Your Trip at a Glance</div>
+
+  <div class="summary-grid">
+    <div class="summary-item">
+      <div class="summary-label">Depart</div>
+      <div class="summary-value">Dec 29, 2026</div>
+    </div>
+    <div class="summary-item">
+      <div class="summary-label">Return</div>
+      <div class="summary-value">Jan 6, 2027</div>
+    </div>
+    <div class="summary-item">
+      <div class="summary-label">Total Cost</div>
+      <div class="summary-value">$5,198</div>
+    </div>
+    <div class="summary-item">
+      <div class="summary-label">You Saved</div>
+      <div class="summary-value">$1,498</div>
+    </div>
+    <div class="summary-item">
+      <div class="summary-label">Air</div>
+      <div class="summary-value">FREE</div>
+    </div>
+    <div class="summary-item">
+      <div class="summary-label">Balance Due</div>
+      <div class="summary-value">$5,148</div>
+    </div>
+  </div>
+
+  <div class="card card-gold">
+    <div class="card-title">🎆 NYE Highlight</div>
+    <p>New Year's Eve in <strong>Naples, Italy</strong> — Pompeii by day, Champagne countdown on the ship at night. New Year's Day rallying at the <strong>Murgo Winery in Sicily</strong>.</p>
+  </div>
+
+  <div class="card">
+    <div class="card-title">✈️ Flights</div>
+    <p><strong>Dec 29</strong> — Depart TLH → Rome (FCO)<br>
+    <strong>Jan 6</strong> — Depart Athens (ATH) → TLH<br>
+    <em>Economy class. Flight details arrive ~late September 2026.</em></p>
+  </div>
+
+  <div class="card">
+    <div class="card-title">🗓️ Payment Due</div>
+    <p><strong>July 3, 2026</strong> — $5,148 balance due.<br>
+    Pay by e-check to save 3.3%: <strong>$4,978.12</strong></p>
+  </div>
+
+  <div class="card card-red">
+    <div class="card-title">🚨 Always Carry</div>
+    <p>EpiPens on your person every port day — not in a bag, not in the cabin. Both of you. No exceptions.</p>
+  </div>
+</div>
+
+<!-- PORTS -->
+<div id="tab-ports" class="section">
+  <div class="section-title">Port by Port</div>
+
+  <!-- Rome -->
+  <div class="port-day">
+    <div class="port-day-header">
+      <div>
+        <div class="port-name">🇮🇹 Rome (Civitavecchia)</div>
+        <div class="port-date">Wednesday, Dec 30 · Embarkation</div>
+      </div>
+      <div class="weather-badge">55°F / 13°C<br>Moderate rain</div>
+    </div>
+    <div class="subsection">
+      <div class="subsection-label">Plan</div>
+      <p style="font-size:13px;color:rgba(255,255,255,0.75);">Arrive FCO, transfer to Viking Mira. Board from 2 PM. Graze near the port before boarding. Don't attempt Rome city — too rushed.</p>
+    </div>
+    <div class="subsection">
+      <div class="subsection-label">Small Bites</div>
+      <p style="font-size:13px;color:rgba(255,255,255,0.75);">Pizza al taglio · Supplì (Chris only — dairy) · Trapizzino · Espresso standing at the bar</p>
+    </div>
+  </div>
+
+  <!-- Naples -->
+  <div class="port-day">
+    <div class="port-day-header">
+      <div>
+        <div class="port-name">🇮🇹 Naples</div>
+        <div class="port-date">Thursday, Dec 31 · 7:30 AM – 5:30 PM · 🎆 NYE</div>
+      </div>
+      <div class="weather-badge">57°F / 14°C<br>Moderate rain</div>
+    </div>
+    <div class="subsection">
+      <div class="subsection-label">Excursions</div>
+      <span class="tag tag-paid">Pompeii: City of Beauty & Ruin</span>
+      <span class="tag tag-free">Scenic Naples (free)</span>
+      <span class="tag tag-free">Naples on Foot (free)</span>
+      <span class="tag tag-paid">Capri</span>
+    </div>
+    <div class="subsection">
+      <div class="subsection-label">Small Bites</div>
+      <p style="font-size:13px;color:rgba(255,255,255,0.75);">L'Antica Pizzeria Da Michele (~€6) — Chris full Margherita, Casey ask for marinara (no cheese) · Sfogliatella (Chris only) · Espresso is non-negotiable</p>
+    </div>
+    <div class="subsection">
+      <div class="subsection-label">NYE Drinks</div>
+      <span class="tag tag-wine">Lambrusco di Sorbara</span>
+      <span class="tag tag-wine">Aperol Spritz</span>
+      <span class="tag tag-wine">Taurasi (Campanian red)</span>
+    </div>
+    <div class="subsection">
+      <div class="subsection-label">⚠️ Weather Risk</div>
+      <p style="font-size:13px;color:rgba(255,255,255,0.75);">If storm, Amalfi excursions cancelled first. Backup: Naples on Foot (free).</p>
+    </div>
+  </div>
+
+  <!-- Sicily -->
+  <div class="port-day">
+    <div class="port-day-header">
+      <div>
+        <div class="port-name">🇮🇹 Sicily (Messina)</div>
+        <div class="port-date">Friday, Jan 1 · 7:30 AM – 5:30 PM · 🌋 New Year's Day</div>
+      </div>
+      <div class="weather-badge">57°F / 14°C<br>Higher rain risk</div>
+    </div>
+    <div class="subsection">
+      <div class="subsection-label">Excursions</div>
+      <span class="tag tag-paid">Red Wine Pouring with Cheese & Bread</span>
+      <span class="tag tag-paid">Murgo Winery & Scenic Countryside</span>
+    </div>
+    <div class="subsection">
+      <div class="subsection-label">Hangover Plan</div>
+      <p style="font-size:13px;color:rgba(255,255,255,0.75);">Lemon or coffee granita → espresso → Nerello Mascalese → Murgo sparkling rosé. Rally complete.</p>
+    </div>
+    <div class="subsection">
+      <div class="subsection-label">Small Bites</div>
+      <p style="font-size:13px;color:rgba(255,255,255,0.75);">Arancini (confirm no nuts) · Granita — LEMON or COFFEE only, never almond · Fresh cannoli (Chris only — dairy)</p>
+    </div>
+  </div>
+
+  <!-- Ionian Sea -->
+  <div class="port-day">
+    <div class="port-day-header">
+      <div>
+        <div class="port-name">🌊 Ionian Sea</div>
+        <div class="port-date">Saturday, Jan 2 · Sea Day</div>
+      </div>
+      <div class="weather-badge">Variable<br>Can be choppy</div>
+    </div>
+    <div class="subsection">
+      <div class="subsection-label">Plan</div>
+      <p style="font-size:13px;color:rgba(255,255,255,0.75);">Afternoon tea in the Wintergarden · Movie night with Bose headphones · Nordic spa thermal suite · Mamsen's 10 PM coffee & cake</p>
+    </div>
+  </div>
+
+  <!-- Crete -->
+  <div class="port-day">
+    <div class="port-day-header">
+      <div>
+        <div class="port-name">🇬🇷 Crete (Chania)</div>
+        <div class="port-date">Sunday, Jan 3 · 8:00 AM – 5:00 PM</div>
+      </div>
+      <div class="weather-badge">63°F / 17°C<br>Warmest port!</div>
+    </div>
+    <div class="subsection">
+      <div class="subsection-label">Excursions</div>
+      <span class="tag tag-free">Scenic Chania by Foot</span>
+    </div>
+    <div class="subsection">
+      <div class="subsection-label">Small Bites & Lunch</div>
+      <p style="font-size:13px;color:rgba(255,255,255,0.75);">Dakos — ask without cheese for Casey · Local olive oil tasting (free, safe for both) · Grilled octopus for Casey · Lunch at Tamam — tell them allergies upfront</p>
+    </div>
+    <div class="subsection">
+      <div class="subsection-label">⚠️ Goat Cheese Alert</div>
+      <p style="font-size:13px;color:rgba(255,255,255,0.75);">Everywhere in Crete, often unlabeled. Fine for Chris, Casey confirm at every stop.</p>
+    </div>
+  </div>
+
+  <!-- Ephesus -->
+  <div class="port-day">
+    <div class="port-day-header">
+      <div>
+        <div class="port-name">🇹🇷 Ephesus (Kuşadası)</div>
+        <div class="port-date">Monday, Jan 4 · 8:00 AM – 5:00 PM</div>
+      </div>
+      <div class="weather-badge">55°F / 13°C<br>Low rain risk</div>
+    </div>
+    <div class="subsection">
+      <div class="subsection-label">Excursions</div>
+      <span class="tag tag-paid">Wonders of the Ancient World</span>
+    </div>
+    <div class="subsection">
+      <div class="subsection-label">⚠️ Marble Warning</div>
+      <p style="font-size:13px;color:rgba(255,255,255,0.75);">Wear sneakers. Wet marble at Ephesus is genuinely hazardous. Do not visit in rain.</p>
+    </div>
+    <div class="subsection">
+      <div class="subsection-label">Small Bites</div>
+      <p style="font-size:13px;color:rgba(255,255,255,0.75);">Simit (sesame bread ring, safe for both) · Gözleme — spinach or potato filling, confirm no cheese for Casey · Turkish tea (çay) · Old House Restaurant in Selçuk for lunch</p>
+    </div>
+    <div class="subsection">
+      <div class="subsection-label">🚨 Nut Warning</div>
+      <p style="font-size:13px;color:rgba(255,255,255,0.75);">Nuts used heavily in Turkish cooking, often hidden in sauces. Lead every order: "Fındık/fıstık alerjim var"</p>
+    </div>
+  </div>
+
+  <!-- Athens -->
+  <div class="port-day">
+    <div class="port-day-header">
+      <div>
+        <div class="port-name">🏛️ Athens (Piraeus)</div>
+        <div class="port-date">Tuesday, Jan 5 · 7:00 AM onward</div>
+      </div>
+      <div class="weather-badge">57°F / 14°C<br>Higher rain risk</div>
+    </div>
+    <div class="subsection">
+      <div class="subsection-label">Excursions</div>
+      <span class="tag tag-paid">Acropolis of Athens & Temple of Poseidon</span>
+      <span class="tag tag-paid">Temple of Poseidon & Wine Tasting (5h 30m)</span>
+    </div>
+    <div class="subsection">
+      <div class="subsection-label">Small Bites</div>
+      <p style="font-size:13px;color:rgba(255,255,255,0.75);">Kostas souvlaki — €3.50, cash only, opens 10:30 AM, closes when meat runs out ~3 PM · Lunch at Karamanlidika tou Fani (Psiri) · Stay one street back from Plaka tourist drag</p>
+    </div>
+    <div class="subsection">
+      <div class="subsection-label">🚨 Nut Warning</div>
+      <p style="font-size:13px;color:rgba(255,255,255,0.75);">Meze garnishes frequently contain walnuts/pine nuts, often unlisted. "Είμαι αλλεργικός στους ξηρούς καρπούς"</p>
+    </div>
+  </div>
+</div>
+
+<!-- FOOD -->
+<div id="tab-food" class="section">
+  <div class="section-title">Food Guide</div>
+
+  <div class="card card-gold">
+    <div class="card-title">🍽️ Dinner Strategy — 7 Nights</div>
+    <table style="width:100%;font-size:12px;color:rgba(255,255,255,0.8);">
+      <tr style="border-bottom:1px solid rgba(255,255,255,0.08);">
+        <td style="padding:8px 0;color:var(--gold);font-weight:500;">Dec 30</td>
+        <td style="padding:8px 0;">The Restaurant — Rome/Italy destination menu</td>
+      </tr>
+      <tr style="border-bottom:1px solid rgba(255,255,255,0.08);">
+        <td style="padding:8px 0;color:var(--gold);font-weight:500;">Dec 31 NYE</td>
+        <td style="padding:8px 0;">The Restaurant — Special NYE dinner + Champagne</td>
+      </tr>
+      <tr style="border-bottom:1px solid rgba(255,255,255,0.08);">
+        <td style="padding:8px 0;color:var(--gold);font-weight:500;">Jan 1</td>
+        <td style="padding:8px 0;">Manfredi's — Italian feast as the rally dinner</td>
+      </tr>
+      <tr style="border-bottom:1px solid rgba(255,255,255,0.08);">
+        <td style="padding:8px 0;color:var(--gold);font-weight:500;">Jan 2</td>
+        <td style="padding:8px 0;">Chef's Table — 5-course tasting, sea day splurge</td>
+      </tr>
+      <tr style="border-bottom:1px solid rgba(255,255,255,0.08);">
+        <td style="padding:8px 0;color:var(--gold);font-weight:500;">Jan 3</td>
+        <td style="padding:8px 0;">The Restaurant — Greek destination menu</td>
+      </tr>
+      <tr style="border-bottom:1px solid rgba(255,255,255,0.08);">
+        <td style="padding:8px 0;color:var(--gold);font-weight:500;">Jan 4</td>
+        <td style="padding:8px 0;">The Restaurant or Manfredi's</td>
+      </tr>
+      <tr>
+        <td style="padding:8px 0;color:var(--gold);font-weight:500;">Jan 5</td>
+        <td style="padding:8px 0;">The Restaurant — Greek farewell dinner</td>
+      </tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <div class="card-title">📅 Book Oct 31 — When Reservations Open</div>
+    <p>Book Manfredi's and Chef's Table the moment reservations open. They fill fast. Already on your calendar with 1-week + 1-day alerts.</p>
+  </div>
+
+  <div class="card">
+    <div class="card-title">🧇 Mamsen's Hours</div>
+    <p>Breakfast 7:30–11 AM · Lunch 11:30 AM–2:30 PM · Snack 4–5 PM · <strong>Coffee & cake 10 PM–midnight</strong></p>
+    <p style="margin-top:8px;">Norwegian exclusives: lingonberry juice · cloudberry juice · Norwegian coffee. Chris — goat's cheese waffles available. Casey skip the cheese topping.</p>
+  </div>
+
+  <div class="card">
+    <div class="card-title">🛎️ Room Service (24 hours, free)</div>
+    <p>Your NYE hangover tool. Steak & fries or chicken tenders are safest — both nut-free. Chris avoid the salmon. Order breakfast in bed before Sicily on Jan 1.</p>
+  </div>
+</div>
+
+<!-- DRINKS -->
+<div id="tab-drinks" class="section">
+  <div class="section-title">Drinks Guide</div>
+
+  <div class="wine-highlight">
+    <div class="card-title">🍾 Bring Your Own — Viking Policy</div>
+    <p style="font-size:13px;color:rgba(255,255,255,0.8);line-height:1.7;">Viking has <strong>no corkage fee</strong> and no limits. Bring wine, Champagne, beer, or spirits at embarkation — and from every port. Drink in your cabin any time. If bringing a bottle to Manfredi's, a ~$25 corkage may apply. Seal all bottles before boarding.</p>
+    <div style="margin-top:12px;">
+      <div class="subsection-label">Strategy</div>
+      <p style="font-size:13px;color:rgba(255,255,255,0.8);">Pick up a bottle of Murgo sparkling rosé at the winery in Sicily. Bring it back onboard. Drink on your veranda. Perfect New Year's Day moment.</p>
+    </div>
+  </div>
+
+  <div class="card card-gold">
+    <div class="card-title">💰 Silver Spirits Package</div>
+    <p>$27/person/night · Both must purchase · $378 total for 2 people × 7 nights</p>
+    <p style="margin-top:8px;">Covers all drinks up to $18. Premium bourbon for Chris, Champagne & sparkling for Casey. Buy on MyVikingJourney.com before boarding.</p>
+    <p style="margin-top:8px;color:var(--gold);">Break-even: ~2.5 drinks/person/day. Given NYE + daily tea + Torshavn visits — easily worth it.</p>
+  </div>
+
+  <div class="card">
+    <div class="card-title">🥃 Bar by Bar</div>
+    <table class="bar-table">
+      <tr>
+        <th>Bar</th>
+        <th>Unique To It</th>
+        <th>Hours</th>
+      </tr>
+      <tr>
+        <td>Torshavn</td>
+        <td>Vintage Armagnac (1935+), dancing, best spirits. NYE here.</td>
+        <td>9 PM–late</td>
+      </tr>
+      <tr>
+        <td>Living Room</td>
+        <td>Aquavit flights, specialty coffee, most charming bar</td>
+        <td>6 AM–midnight</td>
+      </tr>
+      <tr>
+        <td>Aquavit Terrace</td>
+        <td>Poolside Prosecco, dipped ice cream cones, unique cocktail list</td>
+        <td>Daytime</td>
+      </tr>
+      <tr>
+        <td>Explorers' Lounge</td>
+        <td>Best forward views, tropical classics</td>
+        <td>All day</td>
+      </tr>
+      <tr>
+        <td>Mamsen's</td>
+        <td>Lingonberry juice, cloudberry juice, Norwegian coffee</td>
+        <td>10 PM–midnight</td>
+      </tr>
+      <tr>
+        <td>Wintergarden</td>
+        <td>Afternoon tea + Prosecco option for Casey</td>
+        <td>~3 PM daily</td>
+      </tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <div class="card-title">🗓️ NYE & New Year's Day Drink Plan</div>
+    <table style="width:100%;font-size:12px;color:rgba(255,255,255,0.8);">
+      <tr style="border-bottom:1px solid rgba(255,255,255,0.06);">
+        <td style="padding:8px 0;color:var(--gold);font-weight:500;min-width:100px;">Dec 30 ship</td>
+        <td>Prosecco at Aquavit Terrace — pre-NYE warmup</td>
+      </tr>
+      <tr style="border-bottom:1px solid rgba(255,255,255,0.06);">
+        <td style="padding:8px 0;color:var(--gold);font-weight:500;">Dec 31 port</td>
+        <td>Lambrusco di Sorbara · Aperol Spritz · Taurasi</td>
+      </tr>
+      <tr style="border-bottom:1px solid rgba(255,255,255,0.06);">
+        <td style="padding:8px 0;color:var(--gold);font-weight:500;">Dec 31 ship</td>
+        <td>🥂 Champagne countdown at Torshavn. Go HAM.</td>
+      </tr>
+      <tr style="border-bottom:1px solid rgba(255,255,255,0.06);">
+        <td style="padding:8px 0;color:var(--gold);font-weight:500;">Jan 1 port</td>
+        <td>Granita + espresso → Nerello Mascalese → Murgo sparkling rosé</td>
+      </tr>
+      <tr>
+        <td style="padding:8px 0;color:var(--gold);font-weight:500;">Jan 1 ship</td>
+        <td>Whatever you want. Recovery complete. 🎉</td>
+      </tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <div class="card-title">🥃 Chris — Torshavn Armagnac</div>
+    <p>Torshavn has the largest collection of vintage Armagnacs at sea, dating back to 1935. Similar to cognac but more rustic and complex. The 1960 vintage is the sweet spot. One-per-cruise Armagnac & chocolate tasting available for $25–35/person — worth it.</p>
+  </div>
+</div>
+
+<!-- ONBOARD -->
+<div id="tab-onboard" class="section">
+  <div class="section-title">Onboard Insider Tips</div>
+
+  <div class="card card-gold">
+    <div class="card-title">🧖 Nordic Spa — The Biggest Thing People Miss</div>
+    <p>The entire thermal spa is <strong>free and unlimited</strong>. Most cruise lines charge $59+ for 2 hours. Viking: unlimited. Snow Grotto (fine snow falls from ceiling, below freezing) — only one at sea. Heated stone loungers, sauna, steam room, cold plunge.</p>
+    <p style="margin-top:8px;"><strong>Nordic cycle:</strong> sauna → snow grotto → cold plunge → heated lounger → repeat. Best time: when ship leaves port — everyone else is on deck, spa is empty.</p>
+  </div>
+
+  <div class="card">
+    <div class="card-title">🎭 Torshavn — Book Shows Day One</div>
+    <p>Free tickets for shows like "The Rat Pack" — limited seating, get them at Guest Services when you board. Only venue for dancing on the ship. Your NYE night home.</p>
+  </div>
+
+  <div class="card">
+    <div class="card-title">📱 Apps & Tech</div>
+    <p>Download <strong>Viking Voyager app</strong> before leaving home. Use in airplane mode on ship WiFi — no roaming charges. Art Guide in the app: enter number beneath any artwork, get narration. Stateroom TV: book restaurants, spa, excursions, check account, watch port talks 24/7.</p>
+  </div>
+
+  <div class="card">
+    <div class="card-title">🎧 QuietVox Tip</div>
+    <p><strong>Standard 3.5mm jack.</strong> Options:</p>
+    <ul style="margin-top:8px;">
+      <li>Wired earbuds — plug directly in (JBL Endurance Run 3C recommended)</li>
+      <li>AirPods/Meta glasses — use AirFly Pro Bluetooth transmitter ($40) — both of you can connect to one device simultaneously</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <div class="card-title">🧺 Laundry</div>
+    <p>Free self-service laundry on Decks 3, 4, 5, 6. Do it the night before a sea day, not on the sea day — everyone thinks the same thing. Don't bring dryer sheets. Send-out laundry: jeans $3.50, shirt $2.50.</p>
+  </div>
+
+  <div class="card">
+    <div class="card-title">🎬 Sea Day Plan (Jan 2)</div>
+    <p>Wintergarden movie (Bose headphones + blankets) · Nordic spa thermal cycle · Port talks on cabin TV · Mamsen's coffee & cake 10 PM · Living Room string duo · Afternoon tea 3 PM</p>
+  </div>
+
+  <div class="card">
+    <div class="card-title">💡 Quick Tips</div>
+    <ul>
+      <li>Ask for foam pillows — not advertised, just request</li>
+      <li>Room serviced twice daily — morning + turndown</li>
+      <li>No key card scanning at bars — just give room number</li>
+      <li>World Cafe: skip main buffet, go to middle for chef's specials</li>
+      <li>Best port viewing: Sports Deck (Deck 9), not Explorer's Lounge</li>
+      <li>Gratuities: $20/person/day = ~$280 total. Prepay on MyVikingJourney</li>
+      <li>Promenade deck: 4 laps = 1 mile. Good morning ritual</li>
+    </ul>
+  </div>
+</div>
+
+<!-- ALLERGIES -->
+<div id="tab-allergies" class="section">
+  <div class="section-title">Allergy Guide</div>
+
+  <div class="allergy-alert">
+    <div class="allergy-alert-title">🚨 Restrictions at a Glance</div>
+    <div class="allergy-row">
+      <span class="allergy-name">Nuts</span>
+      <span>🚫 BOTH of you — life-threatening. Lead every order with this.</span>
+    </div>
+    <div class="allergy-row">
+      <span class="allergy-name">Dairy</span>
+      <span>🚫 Casey only</span>
+    </div>
+    <div class="allergy-row">
+      <span class="allergy-name">Goat cheese</span>
+      <span>🚫 Casey only · ✅ Chris fine</span>
+    </div>
+    <div class="allergy-row">
+      <span class="allergy-name">Seafood</span>
+      <span>🚫 Chris only · ✅ Casey fine</span>
+    </div>
+  </div>
+
+  <div class="card card-red">
+    <div class="card-title">🚨 EpiPen Reminder</div>
+    <p>On your person every port day. Not in a bag. Not in the cabin. On you. Both of you. Every single day ashore.</p>
+  </div>
+
+  <div class="card">
+    <div class="card-title">🌍 Say It in Every Language</div>
+
+    <div class="lang-card">
+      <div class="lang-country">🇮🇹 Italian (Rome, Naples, Sicily)</div>
+      <div class="lang-phrase">"Sono allergico alle noci"</div>
+      <div class="lang-trans">I am allergic to nuts</div>
+    </div>
+
+    <div class="lang-card">
+      <div class="lang-country">🇬🇷 Greek (Crete, Athens)</div>
+      <div class="lang-phrase">"Είμαι αλλεργικός στους ξηρούς καρπούς"</div>
+      <div class="lang-trans">I am allergic to nuts</div>
+    </div>
+
+    <div class="lang-card">
+      <div class="lang-country">🇹🇷 Turkish (Ephesus)</div>
+      <div class="lang-phrase">"Fındık/fıstık alerjim var"</div>
+      <div class="lang-trans">I have a nut/pistachio allergy</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">⚠️ Hidden Nut Risks by Port</div>
+    <ul>
+      <li><strong>Naples:</strong> Some pastry fillings, certain ragù sauces</li>
+      <li><strong>Sicily:</strong> Granita — NEVER almond. Always order lemon or coffee</li>
+      <li><strong>Crete:</strong> Meze garnishes, some dressings</li>
+      <li><strong>Ephesus/Turkey:</strong> Highest risk — nuts in sauces constantly, often hidden</li>
+      <li><strong>Athens:</strong> Meze garnishes frequently have walnuts/pine nuts unlisted</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <div class="card-title">🚢 On the Ship</div>
+    <ul>
+      <li>Alert Chef's Table before your visit — fixed menu needs advance notice</li>
+      <li>Wintergarden tea — some pastries may have nut content, ask first</li>
+      <li>Manfredi's — Insalata Primavera has walnut dressing. Everything else confirm with server</li>
+      <li>World Cafe Asian station — confirm no nut sauces</li>
+    </ul>
+  </div>
+</div>
+
+<!-- SHOPPING -->
+<div id="tab-shopping" class="section">
+  <div class="section-title">Pre-Trip Shopping List</div>
+
+  <div class="shop-item">
+    <div class="shop-num">1</div>
+    <div>
+      <div class="shop-name">JBL Endurance Run 3C — x2 pairs</div>
+      <div class="shop-detail">USB-C built in — no adapter needed. IP65 water resistant. Most comfortable wired earbud for all-day port wear. For QuietVox excursion audio.</div>
+      <div class="shop-price">~$25/pair · Total ~$50</div>
+    </div>
+  </div>
+
+  <div class="shop-item">
+    <div class="shop-num">2</div>
+    <div>
+      <div class="shop-name">AirFly Pro Bluetooth Transmitter</div>
+      <div class="shop-detail">Plug into QuietVox 3.5mm jack. Pairs two devices simultaneously — both of you connect AirPods or Meta glasses to one QuietVox. Also works for plane entertainment and cabin TV.</div>
+      <div class="shop-price">~$40</div>
+    </div>
+  </div>
+
+  <div class="shop-item">
+    <div class="shop-num">3</div>
+    <div>
+      <div class="shop-name">Meta Ray-Ban Glasses — x2</div>
+      <div class="shop-detail">Wait until September 2026 (Meta Connect). Gen 3 expected — either buy new model or Gen 2 at discount. Real-time translation for Italian, Greek, Turkish. Camera, Meta AI, open-ear audio. Current Gen 2 price: $299/pair.</div>
+      <div class="shop-price">~$299–399/pair · Buy Sept 2026</div>
+    </div>
+  </div>
+
+  <div class="shop-item">
+    <div class="shop-num">4</div>
+    <div>
+      <div class="shop-name">Beyond Yoga Spacedye Jogger + Hoodie — Chris x1 set</div>
+      <div class="shop-detail">Sea day, spa day, veranda lounging, Mamsen's late night coffee run. Comfortable enough for the Nordic spa cycle, presentable enough for the Wintergarden.</div>
+      <div class="shop-price">~$80–120/piece</div>
+    </div>
+  </div>
+
+  <div class="shop-item">
+    <div class="shop-num">5</div>
+    <div>
+      <div class="shop-name">Lululemon ABC Pants x2 + Commission Pant x1 — Chris</div>
+      <div class="shop-detail">ABC in navy + khaki for port days. Commission for Manfredi's/Chef's Table nights. Wrinkle-resistant, stretch, water-repellent.</div>
+      <div class="shop-price">~$128–138/pair</div>
+    </div>
+  </div>
+
+  <div class="shop-item">
+    <div class="shop-num">6</div>
+    <div>
+      <div class="shop-name">JCrew Merino Crewneck x2 — Chris</div>
+      <div class="shop-detail">Elegant casual dress code on the ship. Lightweight, packs small, doesn't wrinkle. Covers all 7 dinners.</div>
+      <div class="shop-price">~$120/each</div>
+    </div>
+  </div>
+
+  <div class="shop-item">
+    <div class="shop-num">7</div>
+    <div>
+      <div class="shop-name">Bluffworks Envoy Travel Pants — Chris</div>
+      <div class="shop-detail">9 pockets with discrete zippers — looks like a clean chino, not cargo pants. 90% nylon, 12 oz, wrinkle-resistant. Best zipper-pocket travel pant available. Critical for Athens and Naples where pickpocketing is a real risk. bluffworks.com</div>
+      <div class="shop-price">~$128</div>
+    </div>
+  </div>
+
+  <div class="shop-item">
+    <div class="shop-num">8</div>
+    <div>
+      <div class="shop-name">Bluffworks Departure Jeans — Chris</div>
+      <div class="shop-detail">88% nylon, 12% spandex — looks exactly like jeans, moves like travel pants. 6 pockets, wrinkle-resistant, antimicrobial. Natural upgrade from your JCrew Destination Jeans with dramatically better security and packability. bluffworks.com</div>
+      <div class="shop-price">~$148</div>
+    </div>
+  </div>
+
+  <div class="shop-item">
+    <div class="shop-num">9</div>
+    <div>
+      <div class="shop-name">Sony WH-1000XM6 Headphones</div>
+      <div class="shop-detail">Upgrade from Bose NC 700. Launched May 2025. New QN3 processor, 12 microphones, foldable design (fixes XM5 hinge issue), 30-hour battery. Best ANC headphones for the long TLH→Rome flight. Do NOT buy the Costco XM5/SA — known hinge issues and downgraded soft case.</div>
+      <div class="shop-price">~$449.99</div>
+    </div>
+  </div>
+
+  <div class="card" style="margin-top:20px;">
+    <div class="card-title">✅ Already Have</div>
+    <p>Columbia Ibex II Shell (Chris) · Columbia Switchback III (Casey) · Sorel Mac Hill Lite WP (Chris) · REI Flash Hiking Boot (Casey) · Bose NC 700 (upgrade to XM6 before trip)</p>
+  </div>
+
+  <div class="card">
+    <div class="card-title">💡 Don't Pack (Viking Provides)</div>
+    <p>Binoculars · Robe · Slippers · Umbrella · Toiletries · Laundry soap · No dryer sheets</p>
+  </div>
+</div>
+
+<!-- KEY DATES -->
+<div id="tab-dates" class="section">
+  <div class="section-title">Key Dates</div>
+
+  <div class="date-item">
+    <div class="date-circle">Jul<br>3</div>
+    <div>
+      <div class="date-info-title">💳 Final Payment Due</div>
+      <div class="date-info-sub">Balance: $5,148 · E-check discount: $4,978.12 · Viking: 1-866-984-5464</div>
+    </div>
+  </div>
+
+  <div class="date-item">
+    <div class="date-circle">Aug<br>15</div>
+    <div>
+      <div class="date-info-title">⛵ Shore Excursions Open</div>
+      <div class="date-info-sub">Log into MyVikingJourney.com. Book Pompeii, Murgo Winery, Ephesus, Athens excursions immediately.</div>
+    </div>
+  </div>
+
+  <div class="date-item">
+    <div class="date-circle">Sep<br>2026</div>
+    <div>
+      <div class="date-info-title">👓 Meta Connect</div>
+      <div class="date-info-sub">Buy Meta Ray-Ban glasses after Meta Connect announcement. Gen 3 or discounted Gen 2.</div>
+    </div>
+  </div>
+
+  <div class="date-item">
+    <div class="date-circle">Sep<br>1</div>
+    <div>
+      <div class="date-info-title">⚠️ Cancellation Penalty Increases</div>
+      <div class="date-info-sub">After Sep 1, cancellation jumps to 20% penalty. Don't change your mind after this date.</div>
+    </div>
+  </div>
+
+  <div class="date-item">
+    <div class="date-circle">Sep<br>29</div>
+    <div>
+      <div class="date-info-title">✈️ Flight Review & Free Customize Window</div>
+      <div class="date-info-sub">• <strong>Flights</strong> — Log into MyVikingJourney.com to view your assigned itinerary. Most likely TLH → ATL → FCO (Delta) outbound, ATH → ATL → TLH return. Check connection times — under 90 min at ATL is tight.<br><br>• <strong>Customize FREE</strong> — Don't like the routing? Change it now at no fee. After this date, Air Plus costs $150/person + fare difference.<br><br>• <strong>Upgrade</strong> — Delta One or AA Business Class for transatlantic legs available on MyVikingJourney.com. Typically $800–1,500/person per leg.</div>
+    </div>
+  </div>
+
+  <div class="date-item">
+    <div class="date-circle">Oct<br>1</div>
+    <div>
+      <div class="date-info-title">📞 Call Viking — Request Cabin Upgrade</div>
+      <div class="date-info-sub">Call 1-866-984-5464. Ask for Penthouse Veranda upgrade. Mention NYE anniversary. Be charming. Fallback: ask for OBC or Champagne in cabin.</div>
+    </div>
+  </div>
+
+  <div class="date-item">
+    <div class="date-circle">Oct<br>31</div>
+    <div>
+      <div class="date-info-title">🍽️🧖 Dining & Spa Reservations Open</div>
+      <div class="date-info-sub">• <strong>Dining</strong> — Book Manfredi's AND Chef's Table on MyVikingJourney.com immediately. They fill within hours of opening.<br><br>• <strong>Spa</strong> — Book paid treatments (massages, facials) for the sea day (Jan 2) and any other days. DV2 priority booking applies. Free thermal suite is walk-in anytime — no reservation needed.</div>
+    </div>
+  </div>
+
+  <div class="date-item">
+    <div class="date-circle">Late<br>Sep</div>
+    <div>
+      <div class="date-info-title">✈️ Flight Details Arrive</div>
+      <div class="date-info-sub">Viking emails air itinerary ~3 months before travel. Economy TLH→FCO and ATH→TLH.</div>
+    </div>
+  </div>
+
+  <div class="date-item">
+    <div class="date-circle">Dec<br>29</div>
+    <div>
+      <div class="date-info-title">✈️ Depart Tallahassee (TLH)</div>
+      <div class="date-info-sub">Flying to Rome (FCO). EpiPens on person, not in checked bags. Bring passport + color copy.</div>
+    </div>
+  </div>
+
+  <div class="date-item">
+    <div class="date-circle">Dec<br>30</div>
+    <div>
+      <div class="date-info-title">🛳️ Embark Viking Mira — Rome</div>
+      <div class="date-info-sub">Check-in 2 PM. Cabin 6048 DV2. Book Torshavn show tickets at Guest Services immediately. Set up Silver Spirits if not prepurchased.</div>
+    </div>
+  </div>
+
+  <div class="date-item">
+    <div class="date-circle">Dec<br>31</div>
+    <div>
+      <div class="date-info-title">🎆 NYE — Naples, Italy</div>
+      <div class="date-info-sub">Pompeii by day. Champagne countdown at Torshavn. Go HAM.</div>
+    </div>
+  </div>
+
+  <div class="date-item">
+    <div class="date-circle">Jan<br>1</div>
+    <div>
+      <div class="date-info-title">🌋 New Year's Day — Sicily</div>
+      <div class="date-info-sub">Murgo Winery excursion. Room service breakfast in bed. Rally day.</div>
+    </div>
+  </div>
+
+  <div class="date-item">
+    <div class="date-circle">Jan<br>6</div>
+    <div>
+      <div class="date-info-title">🏠 Disembark Athens — Fly Home</div>
+      <div class="date-info-sub">Transfer ATH → TLH. Arrive home same day.</div>
+    </div>
+  </div>
+
+</div>
+
+
+<!-- PACKING -->
+<div id="tab-packing" class="section">
+  <div class="section-title">Packing Guide</div>
+
+  <div class="card card-gold">
+    <div class="card-title">📅 Day by Day Outfits</div>
+    <table style="width:100%;font-size:12px;color:rgba(255,255,255,0.8);">
+      <tr style="border-bottom:1px solid rgba(201,168,76,0.2);">
+        <th style="font-size:9px;letter-spacing:2px;text-transform:uppercase;color:var(--gold);padding:8px 0;text-align:left;padding-right:8px;">Day</th>
+        <th style="font-size:9px;letter-spacing:2px;text-transform:uppercase;color:var(--gold);padding:8px 0;text-align:left;padding-right:8px;">Chris</th>
+        <th style="font-size:9px;letter-spacing:2px;text-transform:uppercase;color:var(--gold);padding:8px 0;text-align:left;">Casey</th>
+      </tr>
+      <tr style="border-bottom:1px solid rgba(255,255,255,0.06);">
+        <td style="padding:8px 4px 8px 0;color:var(--gold);font-weight:500;white-space:nowrap;">Dec 29<br><span style="color:var(--muted);font-weight:400;">Travel</span></td>
+        <td style="padding:8px 4px;">ABC Pants + Metal Vent + Columbia shell</td>
+        <td style="padding:8px 0;">Align leggings + Scuba zip + Switchback</td>
+      </tr>
+      <tr style="border-bottom:1px solid rgba(255,255,255,0.06);">
+        <td style="padding:8px 4px 8px 0;color:var(--gold);font-weight:500;white-space:nowrap;">Dec 30<br><span style="color:var(--muted);font-weight:400;">Embark Rome</span></td>
+        <td style="padding:8px 4px;">ABC Pants + tee + shell</td>
+        <td style="padding:8px 0;">Leggings + blouse + Switchback</td>
+      </tr>
+      <tr style="border-bottom:1px solid rgba(255,255,255,0.06);">
+        <td style="padding:8px 4px 8px 0;color:var(--gold);font-weight:500;white-space:nowrap;">Dec 31<br><span style="color:var(--muted);font-weight:400;">NYE Naples</span></td>
+        <td style="padding:8px 4px;">Port: ABC + shell → Evening: Commission + merino</td>
+        <td style="padding:8px 0;">Port: leggings + top + Switchback → Evening: wrap dress</td>
+      </tr>
+      <tr style="border-bottom:1px solid rgba(255,255,255,0.06);">
+        <td style="padding:8px 4px 8px 0;color:var(--gold);font-weight:500;white-space:nowrap;">Jan 1<br><span style="color:var(--muted);font-weight:400;">Sicily</span></td>
+        <td style="padding:8px 4px;">Beyond Yoga jogger + hoodie + shell — rally comfort</td>
+        <td style="padding:8px 0;">Beyond Yoga set + Switchback — rally comfort</td>
+      </tr>
+      <tr style="border-bottom:1px solid rgba(255,255,255,0.06);">
+        <td style="padding:8px 4px 8px 0;color:var(--gold);font-weight:500;white-space:nowrap;">Jan 2<br><span style="color:var(--muted);font-weight:400;">Sea Day</span></td>
+        <td style="padding:8px 4px;">Beyond Yoga jogger + hoodie → swimsuit (spa) → fresh Beyond Yoga → merino (dinner)</td>
+        <td style="padding:8px 0;">Beyond Yoga set → swimsuit (spa) → fresh Beyond Yoga → Free People (dinner)</td>
+      </tr>
+      <tr style="border-bottom:1px solid rgba(255,255,255,0.06);">
+        <td style="padding:8px 4px 8px 0;color:var(--gold);font-weight:500;white-space:nowrap;">Jan 3<br><span style="color:var(--muted);font-weight:400;">Crete</span></td>
+        <td style="padding:8px 4px;">ABC Pants + long sleeve + shell</td>
+        <td style="padding:8px 0;">Align leggings + Free People top + Switchback</td>
+      </tr>
+      <tr style="border-bottom:1px solid rgba(255,255,255,0.06);">
+        <td style="padding:8px 4px 8px 0;color:var(--gold);font-weight:500;white-space:nowrap;">Jan 4<br><span style="color:var(--muted);font-weight:400;">Ephesus</span></td>
+        <td style="padding:8px 4px;">ABC Pants + Metal Vent + shell — Sorel critical</td>
+        <td style="padding:8px 0;">Align leggings + long sleeve + Switchback — Flash boots critical</td>
+      </tr>
+      <tr style="border-bottom:1px solid rgba(255,255,255,0.06);">
+        <td style="padding:8px 4px 8px 0;color:var(--gold);font-weight:500;white-space:nowrap;">Jan 5<br><span style="color:var(--muted);font-weight:400;">Athens</span></td>
+        <td style="padding:8px 4px;">Commission Pant + merino — dressier last port day</td>
+        <td style="padding:8px 0;">Free People dress or top + joggers</td>
+      </tr>
+      <tr>
+        <td style="padding:8px 4px 8px 0;color:var(--gold);font-weight:500;white-space:nowrap;">Jan 6<br><span style="color:var(--muted);font-weight:400;">Fly Home</span></td>
+        <td style="padding:8px 4px;">ABC Pants + tee + shell</td>
+        <td style="padding:8px 0;">Leggings + Scuba zip + Switchback</td>
+      </tr>
+    </table>
+  </div>
+
+  <!-- CHRIS -->
+  <div class="section-title" style="font-size:20px;margin-top:8px;">🧳 Chris's Duffle</div>
+
+  <div class="card">
+    <div class="card-title">👔 Bottoms</div>
+    <ul>
+      <li>Lululemon ABC Pants x2 ✅ Have — navy + khaki/olive, port days</li>
+      <li>Lululemon New Venture Trouser x1 ✅ Have — Manfredi's/Chef's Table/dinners. All 3 pockets zippered.</li>
+      <li>Bluffworks Envoy Travel Pants x1 🛒 Buy — 9 zipper pockets, Athens/Naples pickpocket protection</li>
+      <li>Beyond Yoga Spacedye Jogger x1 ✅ Have — sea day, spa day, late night Mamsen's</li>
+      <li>Swim trunks x2 — spa/pool</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <div class="card-title">👕 Tops</div>
+    <ul>
+      <li>Quarter zip x2 ✅ Have (JCrew/Lulu/Beyond Yoga) — mid layer + evening ship wear</li>
+      <li>Beyond Yoga Spacedye Hoodie x1 ✅ Have — veranda lounging, Mamsen's 10 PM</li>
+      <li>Base layer long sleeve x2 — under shell on cold port mornings</li>
+      <li>Basic tees x3 — casual onboard days</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <div class="card-title">🧥 Outerwear</div>
+    <ul>
+      <li>Columbia Ibex II Shell ✅ Have — wear every port day, rain layer</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <div class="card-title">👟 Footwear</div>
+    <ul>
+      <li>Sorel Mac Hill Lite WP ✅ Have — only pair, all occasions. Break in before Dec!</li>
+      <li>Flip flops — spa/Snow Grotto mandatory (floor is frozen)</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <div class="card-title">🧦 Basics</div>
+    <ul>
+      <li>Underwear x8 — do ship laundry mid-trip Day 2 or 3</li>
+      <li>Merino wool socks x8 — quick dry, odor resistant</li>
+      <li>Belt x1 — for New Venture if needed</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <div class="card-title">🧴 Toiletries</div>
+    <ul>
+      <li>Razor + blades</li>
+      <li>Deodorant</li>
+      <li>Toothbrush + toothpaste</li>
+      <li>Any prescriptions</li>
+      <li>🌊 Motion sickness strips (Bonine or Sea-Bands) — Ionian Sea day can be choppy in January</li>
+      <li>Viking provides: shampoo, conditioner, body wash, lotion</li>
+    </ul>
+  </div>
+
+  <!-- CASEY -->
+  <div class="section-title" style="font-size:20px;margin-top:8px;">👜 Casey's Duffle</div>
+
+  <div class="card">
+    <div class="card-title">👗 Bottoms</div>
+    <ul>
+      <li>Lululemon Align Leggings x2 ✅ Have — port excursions, Pompeii, Ephesus, Chania</li>
+      <li>Beyond Yoga Spacedye Jogger x1 ✅ Have — sea day/spa day/Sicily rally day</li>
+      <li>Swimsuit x2 — spa/pool</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <div class="card-title">👕 Tops</div>
+    <ul>
+      <li>Quarter zip x2 ✅ Have (Lulu/Beyond Yoga) — mid layer for port days</li>
+      <li>Beyond Yoga Spacedye Hoodie x1 ✅ Have — veranda/Mamsen's</li>
+      <li>Free People flowy top or blouse x2 — dressier port days + ship dinners</li>
+      <li>Free People midi or wrap dress x1-2 — NYE dinner, Manfredi's, Chef's Table</li>
+      <li>Basic long sleeve tees x2 — casual port wear</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <div class="card-title">🧥 Outerwear</div>
+    <ul>
+      <li>Columbia Switchback III ✅ Have — wear every port day</li>
+      <li>Light cardigan or wrap — ship evenings, doubles as plane blanket</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <div class="card-title">👟 Footwear</div>
+    <ul>
+      <li>REI Flash Hiking Boot ✅ Have — all port excursion days</li>
+      <li>Dressy flat or ankle boot x1 — ship dinners</li>
+      <li>Flip flops — spa/Snow Grotto</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <div class="card-title">🧦 Basics</div>
+    <ul>
+      <li>Underwear x8</li>
+      <li>Socks x6</li>
+      <li>Hair tie/clip — sauna</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <div class="card-title">🧴 Toiletries</div>
+    <ul>
+      <li>Any dairy-free skincare</li>
+      <li>Makeup essentials</li>
+      <li>Hair tools (ship has outlets)</li>
+      <li>Feminine products as needed</li>
+      <li>🌊 Motion sickness strips — same as Chris</li>
+      <li>Viking provides: shampoo, conditioner, body wash, lotion</li>
+    </ul>
+  </div>
+
+  <!-- BOTH -->
+  <div class="section-title" style="font-size:20px;margin-top:8px;">🎒 Both Bring</div>
+
+  <div class="card card-red">
+    <div class="card-title">🚨 Non-Negotiables</div>
+    <ul>
+      <li>EpiPens x2 each — in day bag on port days, NOT packed in duffle</li>
+      <li>Passport + color copy of photo/signature pages</li>
+      <li>Packing cubes — organize by category, not by day</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <div class="card-title">💼 Day Bag (worn as carry-on on plane)</div>
+    <ul>
+      <li>🚨 EpiPens — both of you, every port day</li>
+      <li>Sony WH-1000XM6 headphones</li>
+      <li>AirFly Pro</li>
+      <li>JBL Endurance Run 3C earbuds x2</li>
+      <li>Passport + color copy</li>
+      <li>Travel wallet + Euros cash</li>
+      <li>Phone charger + power bank</li>
+      <li>Sunglasses</li>
+      <li>Lip balm + hand lotion</li>
+      <li>Any medications</li>
+    </ul>
+  </div>
+
+  <div class="card card-gold">
+    <div class="card-title">🧳 Packing Cube Strategy</div>
+    <ul>
+      <li><strong>Cube 1 — Bottoms:</strong> pants + joggers rolled tight</li>
+      <li><strong>Cube 2 — Tops:</strong> quarter zips, tees, base layers</li>
+      <li><strong>Cube 3 — Basics:</strong> underwear + socks, refilled mid-trip from ship laundry</li>
+      <li><strong>Cube 4 — Spa/Pool:</strong> swim trunks/suit + flip flops</li>
+      <li><strong>Loose on top:</strong> shell jacket, Sorel boots (stuffed with socks)</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <div class="card-title">🔁 Mid-Trip Laundry Plan</div>
+    <p>Do laundry on Day 2 or 3 (Naples or Sicily port day — ship is partly empty). Free washers/dryers on Decks 3–6. Detergent provided. Fold and restock Cube 3. Don't wait for the sea day — everyone does laundry then.</p>
+  </div>
+
+  <div class="card">
+    <div class="card-title">🚫 Don't Pack (Viking Provides)</div>
+    <p>Binoculars · Robe · Slippers · Umbrella · Toiletries · Laundry detergent · No dryer sheets</p>
+  </div>
+
+  <div class="card">
+    <div class="card-title">🧖 Jan 2 Sea Day — Nordic Spa Cycle</div>
+    <ul>
+      <li>Shower/rinse to prep</li>
+      <li>Sauna — 15 min</li>
+      <li>Snow Grotto — 5 min (flip flops mandatory)</li>
+      <li>Cold plunge — 30–60 seconds</li>
+      <li>Heated stone lounger — 15 min</li>
+      <li>Repeat 2–3 rounds</li>
+      <li>Pool for a float</li>
+      <li>Wintergarden afternoon tea at 3 PM to close it out</li>
+    </ul>
+    <p style="margin-top:10px;font-size:12px;color:var(--gold);">Best time: when ship leaves port — spa is empty while everyone watches departure from deck.</p>
+  </div>
+
+  <div class="card">
+    <div class="card-title">🚫 Don't Pack (Viking Provides)</div>
+    <p>Binoculars · Robe · Slippers · Umbrella · Toiletries · Laundry detergent · Dryer sheets (don't bring these)</p>
+  </div>
+
+</div>
+
+
+<!-- FOOTER -->
+<div class="footer">
+  Viking Mira · Journey to Antiquities · Dec 30, 2026 – Jan 6, 2027<br>
+  Booking #8655249 · Chris & Casey Albrizio
+</div>
+<!-- TRIP FOOTER -->
+<div class="footer">
+  Viking Mira · Journey to Antiquities · Dec 30, 2026 – Jan 6, 2027 · Booking #8655249 · Chris & Casey Albrizio
+</div>
+</div>
+
+<!-- EXCURSION INDEX PANEL -->
+<div id="panel-index" class="app-panel idx-panel">
+  <div class="content">
+<!-- STAT BAR -->
+  <div class="stat-bar">
+    <div class="stat"><div class="stat-num">49</div><div class="stat-label">Total</div></div>
+    <div class="stat"><div class="stat-num">6</div><div class="stat-label">Free</div></div>
+    <div class="stat"><div class="stat-num">7</div><div class="stat-label">My Picks</div></div>
+    <div class="stat"><div class="stat-num">8</div><div class="stat-label">Allergy ⚠️</div></div>
+    <div class="stat"><div class="stat-num">5</div><div class="stat-label">Ports</div></div>
+  </div>
+
+  <!-- FILTER -->
+  <div class="filter-bar">
+    <button class="filter-btn active" onclick="filterExc('all', this)">All (49)</button>
+    <button class="filter-btn" onclick="filterExc('pick', this)">⭐ My Picks</button>
+    <button class="filter-btn" onclick="filterExc('free', this)">✓ Free</button>
+    <button class="filter-btn" onclick="filterExc('allergy', this)">🚨 Allergy Flags</button>
+    <button class="filter-btn" onclick="filterExc('easy', this)">◆ Easy</button>
+    <button class="filter-btn" onclick="filterExc('strenuous', this)">◆ Strenuous</button>
+  </div>
+
+  <div class="showing" id="showing-count">Showing 49 excursions</div>
+
+  <!-- NAPLES -->
+  <div class="port-group">
+    <div class="port-header">
+      <div class="port-title">🇮🇹 Naples</div>
+      <div class="port-date">Dec 31 · NYE · 7:30 AM–5:30 PM</div>
+      <div class="port-count">15 excursions</div>
+    </div>
+
+    <a class="exc-row" data-type="pick" href="excursion-guide.html#exc-naples-0" target="_blank">
+      <div class="exc-dot pick"></div>
+      <div class="exc-name">Pompeii & Pizza</div>
+      <div class="exc-badges"><span class="badge badge-pick">⭐ Top Pick</span><span class="badge badge-moderate">Moderate</span></div>
+      <div class="exc-arrow">→</div>
+    </a>
+
+    <a class="exc-row" data-type="pick" href="excursion-guide.html#exc-naples-1" target="_blank">
+      <div class="exc-dot pick"></div>
+      <div class="exc-name">Sorrento & Limoncello</div>
+      <div class="exc-badges"><span class="badge badge-pick">Casey Pick</span><span class="badge badge-easy">Easy</span></div>
+      <div class="exc-arrow">→</div>
+    </a>
+
+    <a class="exc-row" data-type="free" href="excursion-guide.html#exc-naples-2" target="_blank">
+      <div class="exc-dot free"></div>
+      <div class="exc-name">Scenic Naples</div>
+      <div class="exc-badges"><span class="badge badge-free">Free</span><span class="badge badge-easy">Easy</span></div>
+      <div class="exc-arrow">→</div>
+    </a>
+
+    <a class="exc-row" data-type="free" href="excursion-guide.html#exc-naples-3" target="_blank">
+      <div class="exc-dot free"></div>
+      <div class="exc-name">Naples on Foot</div>
+      <div class="exc-badges"><span class="badge badge-free">Free</span><span class="badge badge-moderate">Moderate</span></div>
+      <div class="exc-arrow">→</div>
+    </a>
+
+    <a class="exc-row" data-type="paid" href="excursion-guide.html#exc-naples-4" target="_blank">
+      <div class="exc-dot paid"></div>
+      <div class="exc-name">Pizza & Piazzas</div>
+      <div class="exc-badges"><span class="badge badge-easy">Easy</span></div>
+      <div class="exc-arrow">→</div>
+    </a>
+
+    <a class="exc-row" data-type="paid" href="excursion-guide.html#exc-naples-5" target="_blank">
+      <div class="exc-dot paid"></div>
+      <div class="exc-name">Pompeii: City of Beauty & Ruin</div>
+      <div class="exc-badges"><span class="badge badge-moderate">Moderate</span></div>
+      <div class="exc-arrow">→</div>
+    </a>
+
+    <a class="exc-row" data-type="paid" href="excursion-guide.html#exc-naples-6" target="_blank">
+      <div class="exc-dot paid"></div>
+      <div class="exc-name">Ancient Herculaneum</div>
+      <div class="exc-badges"><span class="badge badge-moderate">Moderate</span></div>
+      <div class="exc-arrow">→</div>
+    </a>
+
+    <a class="exc-row" data-type="paid" href="excursion-guide.html#exc-naples-7" target="_blank">
+      <div class="exc-dot paid"></div>
+      <div class="exc-name">Beautiful Capri</div>
+      <div class="exc-badges"><span class="badge badge-easy">Easy</span></div>
+      <div class="exc-arrow">→</div>
+    </a>
+
+    <a class="exc-row" data-type="paid" href="excursion-guide.html#exc-naples-8" target="_blank">
+      <div class="exc-dot paid"></div>
+      <div class="exc-name">Naples Above & Below: A Walking Tour</div>
+      <div class="exc-badges"><span class="badge badge-moderate">Moderate</span></div>
+      <div class="exc-arrow">→</div>
+    </a>
+
+    <a class="exc-row" data-type="allergy" href="excursion-guide.html#exc-naples-9" target="_blank">
+      <div class="exc-dot paid"></div>
+      <div class="exc-name">The Kitchen Table</div>
+      <div class="exc-badges"><span class="badge badge-allergy">🚨 Allergy</span><span class="badge badge-easy">Easy</span></div>
+      <div class="exc-arrow">→</div>
+    </a>
+
+    <a class="exc-row" data-type="paid" href="excursion-guide.html#exc-naples-10" target="_blank">
+      <div class="exc-dot paid"></div>
+      <div class="exc-name">Sorrento & Mozzarella</div>
+      <div class="exc-badges"><span class="badge badge-easy">Easy</span></div>
+      <div class="exc-arrow">→</div>
+    </a>
+
+    <a class="exc-row" data-type="strenuous" href="excursion-guide.html#exc-naples-11" target="_blank">
+      <div class="exc-dot paid"></div>
+      <div class="exc-name">Neapolitan Hike</div>
+      <div class="exc-badges"><span class="badge badge-strenuous">Strenuous</span></div>
+      <div class="exc-arrow">→</div>
+    </a>
+
+    <a class="exc-row" data-type="allergy" href="excursion-guide.html#exc-naples-12" target="_blank">
+      <div class="exc-dot paid"></div>
+      <div class="exc-name">Traditions of an Italian Kitchen</div>
+      <div class="exc-badges"><span class="badge badge-allergy">🚨 Allergy</span><span class="badge badge-easy">Easy</span></div>
+      <div class="exc-arrow">→</div>
+    </a>
+
+    <a class="exc-row" data-type="paid" href="excursion-guide.html#exc-naples-13" target="_blank">
+      <div class="exc-dot paid"></div>
+      <div class="exc-name">Sorrento & Pompeii</div>
+      <div class="exc-badges"><span class="badge badge-moderate">Moderate</span></div>
+      <div class="exc-arrow">→</div>
+    </a>
+
+    <a class="exc-row" data-type="paid" href="excursion-guide.html#exc-naples-14" target="_blank">
+      <div class="exc-dot paid"></div>
+      <div class="exc-name">Private: Sorrento & Pompeii</div>
+      <div class="exc-badges"><span class="badge badge-moderate">Moderate</span></div>
+      <div class="exc-arrow">→</div>
+    </a>
+  </div>
+
+  <!-- SICILY -->
+  <div class="port-group">
+    <div class="port-header">
+      <div class="port-title">🌋 Sicily (Messina)</div>
+      <div class="port-date">Jan 1 · NYD · 7:30 AM–5:30 PM</div>
+      <div class="port-count">9 excursions</div>
+    </div>
+
+    <a class="exc-row" data-type="pick" href="excursion-guide.html#exc-sicily-0" target="_blank">
+      <div class="exc-dot pick"></div>
+      <div class="exc-name">Murgo Winery & Scenic Countryside</div>
+      <div class="exc-badges"><span class="badge badge-pick">⭐ Top Pick</span><span class="badge badge-easy">Easy</span></div>
+      <div class="exc-arrow">→</div>
+    </a>
+
+    <a class="exc-row" data-type="pick strenuous" href="excursion-guide.html#exc-sicily-1" target="_blank">
+      <div class="exc-dot pick"></div>
+      <div class="exc-name">Mt. Etna 4x4 Expedition</div>
+      <div class="exc-badges"><span class="badge badge-pick">Dark Horse</span><span class="badge badge-strenuous">Strenuous</span></div>
+      <div class="exc-arrow">→</div>
+    </a>
+
+    <a class="exc-row" data-type="free" href="excursion-guide.html#exc-sicily-2" target="_blank">
+      <div class="exc-dot free"></div>
+      <div class="exc-name">Messina & Its Treasures</div>
+      <div class="exc-badges"><span class="badge badge-free">Free</span><span class="badge badge-easy">Easy</span></div>
+      <div class="exc-arrow">→</div>
+    </a>
+
+    <a class="exc-row" data-type="paid" href="excursion-guide.html#exc-sicily-3" target="_blank">
+      <div class="exc-dot paid"></div>
+      <div class="exc-name">Enchanting Taormina</div>
+      <div class="exc-badges"><span class="badge badge-moderate">Moderate</span></div>
+      <div class="exc-arrow">→</div>
+    </a>
+
+    <a class="exc-row" data-type="paid" href="excursion-guide.html#exc-sicily-4" target="_blank">
+      <div class="exc-dot paid"></div>
+      <div class="exc-name">Mt. Etna & Taormina</div>
+      <div class="exc-badges"><span class="badge badge-moderate">Moderate</span></div>
+      <div class="exc-arrow">→</div>
+    </a>
+
+    <a class="exc-row" data-type="paid" href="excursion-guide.html#exc-sicily-5" target="_blank">
+      <div class="exc-dot paid"></div>
+      <div class="exc-name">A Sicilian Ride Through Rustic Villages</div>
+      <div class="exc-badges"><span class="badge badge-easy">Easy</span></div>
+      <div class="exc-arrow">→</div>
+    </a>
+
+    <a class="exc-row" data-type="strenuous" href="excursion-guide.html#exc-sicily-6" target="_blank">
+      <div class="exc-dot paid"></div>
+      <div class="exc-name">On Top of Mt. Etna</div>
+      <div class="exc-badges"><span class="badge badge-strenuous">Strenuous</span></div>
+      <div class="exc-arrow">→</div>
+    </a>
+
+    <a class="exc-row" data-type="paid" href="excursion-guide.html#exc-sicily-7" target="_blank">
+      <div class="exc-dot paid"></div>
+      <div class="exc-name">Milazzo & Its Castle</div>
+      <div class="exc-badges"><span class="badge badge-moderate">Moderate</span></div>
+      <div class="exc-arrow">→</div>
+    </a>
+
+    <a class="exc-row" data-type="paid" href="excursion-guide.html#exc-sicily-8" target="_blank">
+      <div class="exc-dot paid"></div>
+      <div class="exc-name">Ancient City of Tindari</div>
+      <div class="exc-badges"><span class="badge badge-moderate">Moderate</span></div>
+      <div class="exc-arrow">→</div>
+    </a>
+  </div>
+
+  <!-- CRETE -->
+  <div class="port-group">
+    <div class="port-header">
+      <div class="port-title">🇬🇷 Crete (Chania)</div>
+      <div class="port-date">Jan 3 · 8:00 AM–5:00 PM · Warmest port</div>
+      <div class="port-count">5 excursions</div>
+    </div>
+
+    <a class="exc-row" data-type="pick free" href="excursion-guide.html#exc-crete-0" target="_blank">
+      <div class="exc-dot pick"></div>
+      <div class="exc-name">Scenic Chania by Foot</div>
+      <div class="exc-badges"><span class="badge badge-pick">⭐ Top Pick</span><span class="badge badge-free">Free</span><span class="badge badge-moderate">Moderate</span></div>
+      <div class="exc-arrow">→</div>
+    </a>
+
+    <a class="exc-row" data-type="paid" href="excursion-guide.html#exc-crete-1" target="_blank">
+      <div class="exc-dot paid"></div>
+      <div class="exc-name">The Palace of Knossos</div>
+      <div class="exc-badges"><span class="badge badge-allergy">⚠️ Allergy</span><span class="badge badge-moderate">Moderate</span></div>
+      <div class="exc-arrow">→</div>
+    </a>
+
+    <a class="exc-row" data-type="paid" href="excursion-guide.html#exc-crete-2" target="_blank">
+      <div class="exc-dot paid"></div>
+      <div class="exc-name">Agia Triada Monastery & Chania Old Town</div>
+      <div class="exc-badges"><span class="badge badge-easy">Easy</span></div>
+      <div class="exc-arrow">→</div>
+    </a>
+
+    <a class="exc-row" data-type="paid" href="excursion-guide.html#exc-crete-3" target="_blank">
+      <div class="exc-dot paid"></div>
+      <div class="exc-name">Arkadi Monastery & Rethymnon Old Town</div>
+      <div class="exc-badges"><span class="badge badge-moderate">Moderate</span></div>
+      <div class="exc-arrow">→</div>
+    </a>
+
+    <a class="exc-row" data-type="paid" href="excursion-guide.html#exc-crete-4" target="_blank">
+      <div class="exc-dot paid"></div>
+      <div class="exc-name">Aptera & Cretan Chania</div>
+      <div class="exc-badges"><span class="badge badge-moderate">Moderate</span></div>
+      <div class="exc-arrow">→</div>
+    </a>
+  </div>
+
+  <!-- EPHESUS -->
+  <div class="port-group">
+    <div class="port-header">
+      <div class="port-title">🇹🇷 Ephesus (Kuşadası)</div>
+      <div class="port-date">Jan 4 · 8:00 AM–5:00 PM</div>
+      <div class="port-count">6 excursions</div>
+    </div>
+
+    <a class="exc-row" data-type="pick" href="excursion-guide.html#exc-ephesus-0" target="_blank">
+      <div class="exc-dot pick"></div>
+      <div class="exc-name">Wonders of the Ancient World</div>
+      <div class="exc-badges"><span class="badge badge-pick">⭐ Top Pick</span><span class="badge badge-moderate">Moderate</span></div>
+      <div class="exc-arrow">→</div>
+    </a>
+
+    <a class="exc-row" data-type="free" href="excursion-guide.html#exc-ephesus-1" target="_blank">
+      <div class="exc-dot free"></div>
+      <div class="exc-name">Ancient Ephesus</div>
+      <div class="exc-badges"><span class="badge badge-free">Free</span><span class="badge badge-moderate">Moderate</span></div>
+      <div class="exc-arrow">→</div>
+    </a>
+
+    <a class="exc-row" data-type="paid" href="excursion-guide.html#exc-ephesus-2" target="_blank">
+      <div class="exc-dot paid"></div>
+      <div class="exc-name">Homes of the Ancient Roman Elite</div>
+      <div class="exc-badges"><span class="badge badge-moderate">Moderate</span></div>
+      <div class="exc-arrow">→</div>
+    </a>
+
+    <a class="exc-row" data-type="paid" href="excursion-guide.html#exc-ephesus-3" target="_blank">
+      <div class="exc-dot paid"></div>
+      <div class="exc-name">Biblical History & Beautiful Vistas</div>
+      <div class="exc-badges"><span class="badge badge-moderate">Moderate</span></div>
+      <div class="exc-arrow">→</div>
+    </a>
+
+    <a class="exc-row" data-type="paid" href="excursion-guide.html#exc-ephesus-4" target="_blank">
+      <div class="exc-dot paid"></div>
+      <div class="exc-name">Magnificent Miletus & Ancient Magnesia</div>
+      <div class="exc-badges"><span class="badge badge-moderate">Moderate</span></div>
+      <div class="exc-arrow">→</div>
+    </a>
+
+    <a class="exc-row" data-type="allergy" href="excursion-guide.html#exc-ephesus-5" target="_blank">
+      <div class="exc-dot paid"></div>
+      <div class="exc-name">The Kitchen Table</div>
+      <div class="exc-badges"><span class="badge badge-allergy">🚨 Allergy</span><span class="badge badge-easy">Easy</span></div>
+      <div class="exc-arrow">→</div>
+    </a>
+  </div>
+
+  <!-- ATHENS -->
+  <div class="port-group">
+    <div class="port-header">
+      <div class="port-title">🏛️ Athens (Piraeus)</div>
+      <div class="port-date">Jan 5 · 7:00 AM onward</div>
+      <div class="port-count">14 excursions</div>
+    </div>
+
+    <a class="exc-row" data-type="pick" href="excursion-guide.html#exc-athens-0" target="_blank">
+      <div class="exc-dot pick"></div>
+      <div class="exc-name">Acropolis & Plaka District by Foot</div>
+      <div class="exc-badges"><span class="badge badge-pick">⭐ Morning</span><span class="badge badge-moderate">Moderate</span></div>
+      <div class="exc-arrow">→</div>
+    </a>
+
+    <a class="exc-row" data-type="pick" href="excursion-guide.html#exc-athens-1" target="_blank">
+      <div class="exc-dot pick"></div>
+      <div class="exc-name">Temple of Poseidon & Wine Tasting</div>
+      <div class="exc-badges"><span class="badge badge-pick">⭐ Afternoon</span><span class="badge badge-easy">Easy</span></div>
+      <div class="exc-arrow">→</div>
+    </a>
+
+    <a class="exc-row" data-type="free" href="excursion-guide.html#exc-athens-2" target="_blank">
+      <div class="exc-dot free"></div>
+      <div class="exc-name">Panoramic Athens & Archaeological Museum</div>
+      <div class="exc-badges"><span class="badge badge-free">Free</span><span class="badge badge-easy">Easy</span></div>
+      <div class="exc-arrow">→</div>
+    </a>
+
+    <a class="exc-row" data-type="paid" href="excursion-guide.html#exc-athens-3" target="_blank">
+      <div class="exc-dot paid"></div>
+      <div class="exc-name">The Acropolis of Athens & Temple of Poseidon</div>
+      <div class="exc-badges"><span class="badge badge-moderate">Moderate</span></div>
+      <div class="exc-arrow">→</div>
+    </a>
+
+    <a class="exc-row" data-type="paid" href="excursion-guide.html#exc-athens-4" target="_blank">
+      <div class="exc-dot paid"></div>
+      <div class="exc-name">Athens by Electric Bike</div>
+      <div class="exc-badges"><span class="badge badge-moderate">Moderate</span></div>
+      <div class="exc-arrow">→</div>
+    </a>
+
+    <a class="exc-row" data-type="paid" href="excursion-guide.html#exc-athens-5" target="_blank">
+      <div class="exc-dot paid"></div>
+      <div class="exc-name">Ancient Corinth & Canal</div>
+      <div class="exc-badges"><span class="badge badge-moderate">Moderate</span></div>
+      <div class="exc-arrow">→</div>
+    </a>
+
+    <a class="exc-row" data-type="allergy" href="excursion-guide.html#exc-athens-6" target="_blank">
+      <div class="exc-dot paid"></div>
+      <div class="exc-name">A Taste of Athens</div>
+      <div class="exc-badges"><span class="badge badge-allergy">🚨 Allergy</span><span class="badge badge-easy">Easy</span></div>
+      <div class="exc-arrow">→</div>
+    </a>
+
+    <a class="exc-row" data-type="allergy" href="excursion-guide.html#exc-athens-7" target="_blank">
+      <div class="exc-dot paid"></div>
+      <div class="exc-name">Traditional Greek Cooking Class</div>
+      <div class="exc-badges"><span class="badge badge-allergy">🚨 Allergy</span><span class="badge badge-easy">Easy</span></div>
+      <div class="exc-arrow">→</div>
+    </a>
+
+    <a class="exc-row" data-type="allergy paid" href="excursion-guide.html#exc-athens-8" target="_blank">
+      <div class="exc-dot paid"></div>
+      <div class="exc-name">Greek Heritage, Traditional Dinner & Folk Show</div>
+      <div class="exc-badges"><span class="badge badge-allergy">⚠️ Allergy</span><span class="badge badge-easy">Easy</span></div>
+      <div class="exc-arrow">→</div>
+    </a>
+
+    <a class="exc-row" data-type="strenuous" href="excursion-guide.html#exc-athens-9" target="_blank">
+      <div class="exc-dot paid"></div>
+      <div class="exc-name">The Full Acropolis Experience</div>
+      <div class="exc-badges"><span class="badge badge-strenuous">Strenuous</span></div>
+      <div class="exc-arrow">→</div>
+    </a>
+
+    <a class="exc-row" data-type="paid" href="excursion-guide.html#exc-athens-10" target="_blank">
+      <div class="exc-dot paid"></div>
+      <div class="exc-name">The New Acropolis Museum & Plaka District</div>
+      <div class="exc-badges"><span class="badge badge-moderate">Moderate</span></div>
+      <div class="exc-arrow">→</div>
+    </a>
+
+    <a class="exc-row" data-type="strenuous" href="excursion-guide.html#exc-athens-11" target="_blank">
+      <div class="exc-dot paid"></div>
+      <div class="exc-name">Delphi & the Oracle</div>
+      <div class="exc-badges"><span class="badge badge-strenuous">Strenuous</span></div>
+      <div class="exc-arrow">→</div>
+    </a>
+
+    <a class="exc-row" data-type="paid" href="excursion-guide.html#exc-athens-12" target="_blank">
+      <div class="exc-dot paid"></div>
+      <div class="exc-name">Beautiful Coastline & Ancient Wonders</div>
+      <div class="exc-badges"><span class="badge badge-easy">Easy</span></div>
+      <div class="exc-arrow">→</div>
+    </a>
+
+    <a class="exc-row" data-type="paid" href="excursion-guide.html#exc-athens-13" target="_blank">
+      <div class="exc-dot paid"></div>
+      <div class="exc-name">Private: Acropolis & Plaka District by Foot</div>
+      <div class="exc-badges"><span class="badge badge-moderate">Moderate</span></div>
+      <div class="exc-arrow">→</div>
+    </a>
+  </div>
+  </div>
+</div>
+
+<!-- EXCURSION DETAIL PANEL -->
+<div id="panel-exc" class="app-panel exc-panel">
+<div class="port-tabs">
+  <button class="port-tab active" onclick="showPort('naples')">🇮🇹 Naples</button>
+  <button class="port-tab" onclick="showPort('sicily')">🌋 Sicily</button>
+  <button class="port-tab" onclick="showPort('crete')">🇬🇷 Crete</button>
+  <button class="port-tab" onclick="showPort('ephesus')">🇹🇷 Ephesus</button>
+  <button class="port-tab" onclick="showPort('athens')">🏛️ Athens</button>
+</div>
+
+<div class="content">
+
+<!-- NAPLES -->
+<div id="port-naples" class="port-section active">
+  <div class="port-header">
+    <div class="port-title">Naples, Italy</div>
+    <div class="port-meta">
+      <span class="port-date">Thu Dec 31 · 7:30 AM – 5:30 PM · 🎆 NYE</span>
+      <span class="weather-tag">57°F · Moderate rain risk</span>
+    </div>
+  </div>
+
+  <!-- MY PICKS -->
+  <div class="excursion-group">
+    <div class="group-label picks">⭐ My Picks</div>
+
+    <div id="exc-naples-0" class="excursion-card pick" onclick="toggle(this)">
+      <div class="card-header">
+        <div class="card-badge">🍕</div>
+        <div class="card-title-wrap">
+          <div class="card-name">Pompeii & Pizza</div>
+          <div class="card-tags">
+            <span class="tag tag-pick">⭐ Top Pick</span>
+            <span class="tag tag-paid">Paid</span>
+            <span class="tag tag-duration">⏱ ~7 hrs</span>
+            <span class="tag tag-moderate">◆ Moderate</span>
+          </div>
+        </div>
+        <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+      </div>
+      <div class="card-body">
+        <div class="card-body-inner">
+          <p class="card-desc">Panoramic drive of Naples followed by lunch at an authentic Neapolitan pizza house, then a visit to ancient Pompeii. The perfect combination of Chris's #1 food love and world-class history — all on New Year's Eve.</p>
+          <div class="card-rec rec-pick">🏆 Book this first on Aug 15. This is the day sorted — pizza + Pompeii + NYE in Naples. Nothing beats it.</div>
+        </div>
+      </div>
+    </div>
+
+    <div id="exc-naples-1" class="excursion-card pick" onclick="toggle(this)">
+      <div class="card-header">
+        <div class="card-badge">🍋</div>
+        <div class="card-title-wrap">
+          <div class="card-name">Sorrento & Limoncello</div>
+          <div class="card-tags">
+            <span class="tag tag-pick">Casey Pick</span>
+            <span class="tag tag-paid">Paid</span>
+            <span class="tag tag-duration">⏱ ~5 hrs</span>
+            <span class="tag tag-easy">◆ Easy</span>
+          </div>
+        </div>
+        <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+      </div>
+      <div class="card-body">
+        <div class="card-body-inner">
+          <p class="card-desc">Journey along the Gulf of Naples to charming Sorrento, finishing with a limoncello tasting. Scenic coastal drive through the Italian Riviera with views over the bay toward Vesuvius.</p>
+          <div class="card-rec rec-consider">Consider as a second excursion if you want to split — Chris does Pompeii & Pizza, Casey does Sorrento & Limoncello. Check if they overlap timing-wise.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FREE -->
+  <div class="excursion-group">
+    <div class="group-label free">✓ Included Free</div>
+
+    <div id="exc-naples-2" class="excursion-card free" onclick="toggle(this)">
+      <div class="card-header">
+        <div class="card-badge">🚌</div>
+        <div class="card-title-wrap">
+          <div class="card-name">Scenic Naples</div>
+          <div class="card-tags"><span class="tag tag-free">Included</span><span class="tag tag-duration">⏱ ~3 hrs</span><span class="tag tag-easy">◆ Easy</span></div>
+        </div>
+        <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+      </div>
+      <div class="card-body">
+        <div class="card-body-inner">
+          <p class="card-desc">Highlights of Naples by scenic drive — Piazza del Plebiscito, Royal Palace, the waterfront. Good orientation tour but doesn't go deep anywhere.</p>
+          <div class="card-rec rec-skip">Skip in favor of paid options. You'll see the piazzas naturally while wandering to pizza spots. Save the included credit for a port where paid options are weaker.</div>
+        </div>
+      </div>
+    </div>
+
+    <div id="exc-naples-3" class="excursion-card free" onclick="toggle(this)">
+      <div class="card-header">
+        <div class="card-badge">🚶</div>
+        <div class="card-title-wrap">
+          <div class="card-name">Naples on Foot</div>
+          <div class="card-tags"><span class="tag tag-free">Included</span><span class="tag tag-duration">⏱ ~3 hrs</span><span class="tag tag-moderate">◆ Moderate</span></div>
+        </div>
+        <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+      </div>
+      <div class="card-body">
+        <div class="card-body-inner">
+          <p class="card-desc">Guided walking tour through one of the world's oldest cities. Covers the historic center, churches, and traditional Neapolitan street life. Good intro to the city's character.</p>
+          <div class="card-rec rec-consider">Best backup option if weather cancels Pompeii or Amalfi excursions. Keep it in reserve — NYE storms in Naples are a real possibility.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PAID -->
+  <div class="excursion-group">
+    <div class="group-label paid">+ Optional Paid</div>
+
+    <div id="exc-naples-4" class="excursion-card paid" onclick="toggle(this)">
+      <div class="card-header">
+        <div class="card-badge">🍕</div>
+        <div class="card-title-wrap">
+          <div class="card-name">Pizza & Piazzas</div>
+          <div class="card-tags"><span class="tag tag-paid">Paid</span><span class="tag tag-duration">⏱ ~4 hrs</span><span class="tag tag-easy">◆ Easy</span></div>
+        </div>
+        <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+      </div>
+      <div class="card-body">
+        <div class="card-body-inner">
+          <p class="card-desc">City highlights tour followed by watching authentic Neapolitan pizza being made. Shorter than Pompeii & Pizza — no trip to the ruins, just the city and the pizza experience.</p>
+          <div class="card-rec rec-consider">Good alternative if Pompeii & Pizza is sold out. Less history, more city focus. Still gets you into a real pizza kitchen.</div>
+        </div>
+      </div>
+    </div>
+
+    <div id="exc-naples-5" class="excursion-card paid" onclick="toggle(this)">
+      <div class="card-header">
+        <div class="card-badge">🏛️</div>
+        <div class="card-title-wrap">
+          <div class="card-name">Pompeii: City of Beauty & Ruin</div>
+          <div class="card-tags"><span class="tag tag-paid">Paid</span><span class="tag tag-duration">⏱ ~5 hrs</span><span class="tag tag-moderate">◆ Moderate</span></div>
+        </div>
+        <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+      </div>
+      <div class="card-body">
+        <div class="card-body-inner">
+          <p class="card-desc">Stroll the streets, explore residences and squares of Pompeii — the city frozen in time by Vesuvius in 79 AD. Classic deep-dive into one of history's most extraordinary archaeological sites.</p>
+          <div class="card-rec rec-consider">Skip in favor of Pompeii & Pizza which includes this plus the pizza experience. Only choose if Pompeii & Pizza is unavailable.</div>
+        </div>
+      </div>
+    </div>
+
+    <div id="exc-naples-6" class="excursion-card paid" onclick="toggle(this)">
+      <div class="card-header">
+        <div class="card-badge">⚱️</div>
+        <div class="card-title-wrap">
+          <div class="card-name">Ancient Herculaneum</div>
+          <div class="card-tags"><span class="tag tag-paid">Paid</span><span class="tag tag-note">Hidden Gem</span><span class="tag tag-duration">⏱ ~4 hrs</span><span class="tag tag-moderate">◆ Moderate</span></div>
+        </div>
+        <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+      </div>
+      <div class="card-body">
+        <div class="card-body-inner">
+          <p class="card-desc">The "other Pompeii" — smaller, better preserved, far fewer tourists. Buried by the same eruption as Pompeii but preserved differently — organic materials, wooden furniture, and food were carbonized rather than buried in ash. More intimate, more detailed than Pompeii.</p>
+          <div class="card-rec rec-consider">Seriously worth considering if you're a history buff. Less famous = fewer crowds, which on NYE is a real advantage. Can't do both in one port day.</div>
+        </div>
+      </div>
+    </div>
+
+    <div id="exc-naples-7" class="excursion-card paid" onclick="toggle(this)">
+      <div class="card-header">
+        <div class="card-badge">🏝️</div>
+        <div class="card-title-wrap">
+          <div class="card-name">Beautiful Capri</div>
+          <div class="card-tags"><span class="tag tag-paid">Paid</span><span class="tag tag-note">Weather Dependent</span><span class="tag tag-duration">⏱ ~6 hrs</span><span class="tag tag-easy">◆ Easy</span></div>
+        </div>
+        <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+      </div>
+      <div class="card-body">
+        <div class="card-body-inner">
+          <p class="card-desc">Boat cruise across the Gulf of Naples to the enchanting island of Capri. Famous for the Blue Grotto sea cave, dramatic cliffs, and luxurious village of Anacapri.</p>
+          <div class="card-rec rec-skip">Skip in January — boat rides to Capri in winter weather are rough, and the Blue Grotto is often closed due to sea conditions. Better as a summer trip.</div>
+        </div>
+      </div>
+    </div>
+
+    <div id="exc-naples-8" class="excursion-card paid" onclick="toggle(this)">
+      <div class="card-header">
+        <div class="card-badge">🏰</div>
+        <div class="card-title-wrap">
+          <div class="card-name">Naples Above & Below: A Walking Tour</div>
+          <div class="card-tags"><span class="tag tag-paid">Paid</span><span class="tag tag-duration">⏱ ~3.5 hrs</span><span class="tag tag-moderate">◆ Moderate</span></div>
+        </div>
+        <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+      </div>
+      <div class="card-body">
+        <div class="card-body-inner">
+          <p class="card-desc">Walking tour from a 13th-century castle above to ancient underground tunnels below — the Napoli Sotterranea. A vast labyrinth of Greek aqueducts and Roman cisterns beneath the city streets, used as WWII air raid shelters.</p>
+          <div class="card-rec rec-yes">Genuinely unique experience. The underground tunnels are fascinating and unlike anything else on the itinerary. Good if you want a city experience over archaeology.</div>
+        </div>
+      </div>
+    </div>
+
+    <div id="exc-naples-9" class="excursion-card paid" onclick="toggle(this)">
+      <div class="card-header">
+        <div class="card-badge">🧑‍🍳</div>
+        <div class="card-title-wrap">
+          <div class="card-name">The Kitchen Table</div>
+          <div class="card-tags"><span class="tag tag-paid">Paid</span><span class="tag tag-allergy">🚨 Allergy Check</span><span class="tag tag-duration">⏱ ~5 hrs</span><span class="tag tag-easy">◆ Easy</span></div>
+        </div>
+        <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+      </div>
+      <div class="card-body">
+        <div class="card-body-inner">
+          <p class="card-desc">Executive Chef-led culinary adventure — market visit, hands-on cooking, and shared meal. An immersive local food culture experience unique to each port.</p>
+          <div class="card-rec rec-consider">Interesting but confirm the menu handles your restrictions before booking. Nut-free, dairy-free for Casey, no seafood for Chris — Italian kitchens can be challenging.</div>
+          <div class="allergy-warning">🚨 <span>Always confirm full menu and ingredients before booking any Kitchen Table excursion. Italian cooking frequently uses nuts in sauces, ricotta in pasta, and seafood as base stock. Request allergy-safe menu in writing.</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div id="exc-naples-10" class="excursion-card paid" onclick="toggle(this)">
+      <div class="card-header">
+        <div class="card-badge">🫙</div>
+        <div class="card-title-wrap">
+          <div class="card-name">Sorrento & Mozzarella</div>
+          <div class="card-tags"><span class="tag tag-paid">Paid</span><span class="tag tag-note">Chris Only</span><span class="tag tag-duration">⏱ ~5 hrs</span><span class="tag tag-easy">◆ Easy</span></div>
+        </div>
+        <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+      </div>
+      <div class="card-body">
+        <div class="card-body-inner">
+          <p class="card-desc">Journey to Sorrento along the Italian Riviera and learn how to prepare fresh mozzarella cheese — stretching the curd by hand, the traditional way Campanian mozzarellas are made.</p>
+          <div class="card-rec rec-consider">Chris — this is an incredible experience given your love of raw milk cheese. Casey cannot participate in the tasting. Good solo pick if you want to split excursions.</div>
+          <div class="allergy-warning">⚠️ <span>Dairy excursion — Casey cannot participate. Chris only. All good for Chris.</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div id="exc-naples-11" class="excursion-card paid" onclick="toggle(this)">
+      <div class="card-header">
+        <div class="card-badge">🏃</div>
+        <div class="card-title-wrap">
+          <div class="card-name">Neapolitan Hike</div>
+          <div class="card-tags"><span class="tag tag-paid">Paid</span><span class="tag tag-duration">⏱ ~3 hrs</span><span class="tag tag-strenuous">◆ Strenuous</span></div>
+        </div>
+        <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+      </div>
+      <div class="card-body">
+        <div class="card-body-inner">
+          <p class="card-desc">Escape lower Naples for the peace and tranquility of the Vomero district — the upscale hilltop neighborhood above the city chaos. Great views over the bay and Vesuvius.</p>
+          <div class="card-rec rec-skip">Not the right call for NYE with Pompeii and pizza on the agenda. Save your energy for the long Pompeii walk and the NYE celebration that night.</div>
+        </div>
+      </div>
+    </div>
+
+    <div id="exc-naples-12" class="excursion-card paid" onclick="toggle(this)">
+      <div class="card-header">
+        <div class="card-badge">👩‍🍳</div>
+        <div class="card-title-wrap">
+          <div class="card-name">Traditions of an Italian Kitchen</div>
+          <div class="card-tags"><span class="tag tag-paid">Paid</span><span class="tag tag-allergy">🚨 Allergy Check</span><span class="tag tag-duration">⏱ ~4 hrs</span><span class="tag tag-easy">◆ Easy</span></div>
+        </div>
+        <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+      </div>
+      <div class="card-body">
+        <div class="card-body-inner">
+          <p class="card-desc">Immersive experience with a local Neapolitan home cook introducing you to the specialties and traditions of this region's cuisine. Small group, personal setting.</p>
+          <div class="card-rec rec-skip">Skip — Pompeii & Pizza already covers the authentic food angle in a more exciting way. Two food excursions in one port day is redundant.</div>
+          <div class="allergy-warning">🚨 <span>Must confirm full menu for nut-free and dairy-free requirements before booking. Home cooks may not have experience with severe allergies.</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div id="exc-naples-13" class="excursion-card paid" onclick="toggle(this)">
+      <div class="card-header">
+        <div class="card-badge">🚐</div>
+        <div class="card-title-wrap">
+          <div class="card-name">Sorrento & Pompeii</div>
+          <div class="card-tags"><span class="tag tag-paid">Paid</span><span class="tag tag-duration">⏱ ~8 hrs</span><span class="tag tag-moderate">◆ Moderate</span></div>
+        </div>
+        <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+      </div>
+      <div class="card-body">
+        <div class="card-body-inner">
+          <p class="card-desc">Visit both Sorrento and Pompeii — contrasting life in two very different cities across time. Sorrento for the Italian Riviera atmosphere, Pompeii for the ancient ruins.</p>
+          <div class="card-rec rec-skip">Skip — Pompeii & Pizza is strictly better. Covers Pompeii AND has the authentic pizza experience. Sorrento can wait for a summer trip.</div>
+        </div>
+      </div>
+    </div>
+
+    <div id="exc-naples-14" class="excursion-card paid" onclick="toggle(this)">
+      <div class="card-header">
+        <div class="card-badge">🔒</div>
+        <div class="card-title-wrap">
+          <div class="card-name">Private: Sorrento & Pompeii</div>
+          <div class="card-tags"><span class="tag tag-paid">Paid</span><span class="tag tag-note">Small Group</span><span class="tag tag-duration">⏱ ~8 hrs</span><span class="tag tag-moderate">◆ Moderate</span></div>
+        </div>
+        <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+      </div>
+      <div class="card-body">
+        <div class="card-body-inner">
+          <p class="card-desc">Same Sorrento & Pompeii experience but in a private, small group setting. More flexibility and personal attention than the standard group tour.</p>
+          <div class="card-rec rec-skip">Skip — same reasoning as Sorrento & Pompeii. Private Pompeii & Pizza would be the dream but isn't offered.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SICILY -->
+<div id="port-sicily" class="port-section">
+  <div class="port-header">
+    <div class="port-title">Sicily (Messina), Italy</div>
+    <div class="port-meta">
+      <span class="port-date">Fri Jan 1 · 7:30 AM – 5:30 PM · 🌋 New Year's Day</span>
+      <span class="weather-tag">57°F · Higher rain risk</span>
+    </div>
+  </div>
+
+  <div class="excursion-group">
+    <div class="group-label picks">⭐ My Picks</div>
+
+    <div id="exc-sicily-0" class="excursion-card pick" onclick="toggle(this)">
+      <div class="card-header">
+        <div class="card-badge">🍷</div>
+        <div class="card-title-wrap">
+          <div class="card-name">Murgo Winery & Scenic Countryside</div>
+          <div class="card-tags"><span class="tag tag-pick">⭐ Top Pick</span><span class="tag tag-paid">Paid</span><span class="tag tag-duration">⏱ ~5 hrs</span><span class="tag tag-easy">◆ Easy</span></div>
+        </div>
+        <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+      </div>
+      <div class="card-body">
+        <div class="card-body-inner">
+          <p class="card-desc">Visit the San Michele winery in Sicily's famous Etna wine region. Taste Murgo's volcanic Nerello Mascalese wines alongside cheese and bread in the scenic Etna countryside. This IS the NYD hangover cure plan.</p>
+          <div class="card-rec rec-pick">🏆 Perfect New Year's Day. Winery + volcanic scenery + wine tasting. The Murgo sparkling rosé is your target — buy a bottle to bring back onboard.</div>
+          <div class="allergy-warning">⚠️ <span>Cheese and bread included — confirm nut-free bread for both. Casey skip the cheese. Chris enjoy everything.</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div id="exc-sicily-1" class="excursion-card pick" onclick="toggle(this)">
+      <div class="card-header">
+        <div class="card-badge">🌋</div>
+        <div class="card-title-wrap">
+          <div class="card-name">Mt. Etna 4x4 Expedition</div>
+          <div class="card-tags"><span class="tag tag-pick">Dark Horse Pick</span><span class="tag tag-paid">Paid</span><span class="tag tag-duration">⏱ ~6 hrs</span><span class="tag tag-strenuous">◆ Strenuous</span></div>
+        </div>
+        <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+      </div>
+      <div class="card-body">
+        <div class="card-body-inner">
+          <p class="card-desc">Step onto volcanic craters, lunch with the locals, and marvel at the majesty of Mt. Etna on a 4x4 expedition. One of the most active volcanoes on Earth — up close on New Year's Day.</p>
+          <div class="card-rec rec-consider">Seriously consider this instead of Murgo if you want something more adventurous. Can't easily do both. The 4x4 on volcanic craters on Jan 1 is a genuinely wild and memorable experience.</div>
+          <div class="allergy-warning">🚨 <span>Lunch with locals — must confirm nut-free menu in advance. Request in writing when booking.</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="excursion-group">
+    <div class="group-label free">✓ Included Free</div>
+
+    <div id="exc-sicily-2" class="excursion-card free" onclick="toggle(this)">
+      <div class="card-header">
+        <div class="card-badge">🏛️</div>
+        <div class="card-title-wrap">
+          <div class="card-name">Messina & Its Treasures</div>
+          <div class="card-tags"><span class="tag tag-free">Included</span><span class="tag tag-duration">⏱ ~3 hrs</span><span class="tag tag-easy">◆ Easy</span></div>
+        </div>
+        <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+      </div>
+      <div class="card-body">
+        <div class="card-body-inner">
+          <p class="card-desc">Architectural and artistic treasures of Messina — the cathedral, the famous astronomical clock (one of the largest in the world), and the city's resilient rebuilt character after the 1908 earthquake.</p>
+          <div class="card-rec rec-skip">Skip in favor of Murgo or Etna. Messina itself is a transit city — the real Sicily is in the interior and on the volcano.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="excursion-group">
+    <div class="group-label paid">+ Optional Paid</div>
+
+    <div id="exc-sicily-3" class="excursion-card paid" onclick="toggle(this)">
+      <div class="card-header">
+        <div class="card-badge">🏙️</div>
+        <div class="card-title-wrap">
+          <div class="card-name">Enchanting Taormina</div>
+          <div class="card-tags"><span class="tag tag-paid">Paid</span><span class="tag tag-duration">⏱ ~5 hrs</span><span class="tag tag-moderate">◆ Moderate</span></div>
+        </div>
+        <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+      </div>
+      <div class="card-body">
+        <div class="card-body-inner">
+          <p class="card-desc">Explore Taormina — one of Europe's most scenic hilltop towns with spectacular views of Mt. Etna and the sea. Ancient Greek theater, medieval streets, and jaw-dropping panoramas.</p>
+          <div class="card-rec rec-yes">Genuinely beautiful. If Murgo doesn't appeal, Taormina is the alternative top pick for Sicily. Stunning photography, great walking, very manageable on NYD.</div>
+        </div>
+      </div>
+    </div>
+
+    <div id="exc-sicily-4" class="excursion-card paid" onclick="toggle(this)">
+      <div class="card-header">
+        <div class="card-badge">🌋</div>
+        <div class="card-title-wrap">
+          <div class="card-name">Mt. Etna & Taormina</div>
+          <div class="card-tags"><span class="tag tag-paid">Paid</span><span class="tag tag-duration">⏱ ~7 hrs</span><span class="tag tag-moderate">◆ Moderate</span></div>
+        </div>
+        <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+      </div>
+      <div class="card-body">
+        <div class="card-body-inner">
+          <p class="card-desc">Ascend Mt. Etna's winding road to marvel at the ancient temples and arenas in Taormina. Combines two of Sicily's greatest highlights in one excursion.</p>
+          <div class="card-rec rec-consider">The best of both worlds option. If you're torn between Etna and Taormina, this covers both. Longer day though — assess your NYD energy levels realistically.</div>
+        </div>
+      </div>
+    </div>
+
+    <div id="exc-sicily-5" class="excursion-card paid" onclick="toggle(this)">
+      <div class="card-header">
+        <div class="card-badge">🎬</div>
+        <div class="card-title-wrap">
+          <div class="card-name">A Sicilian Ride Through Rustic Villages</div>
+          <div class="card-tags"><span class="tag tag-paid">Paid</span><span class="tag tag-note">Godfather Locations</span><span class="tag tag-duration">⏱ ~5 hrs</span><span class="tag tag-easy">◆ Easy</span></div>
+        </div>
+        <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+      </div>
+      <div class="card-body">
+        <div class="card-body-inner">
+          <p class="card-desc">Drive through the Sicilian atmosphere of the Godfather film trilogy, exploring the idyllic villages that inspired the most iconic gangster saga in cinema history.</p>
+          <div class="card-rec rec-consider">Fun novelty pick if you're Godfather fans. Less historical, more cultural. The real villages used in filming are genuinely atmospheric. A conversation-starter for years.</div>
+        </div>
+      </div>
+    </div>
+
+    <div id="exc-sicily-6" class="excursion-card paid" onclick="toggle(this)">
+      <div class="card-header">
+        <div class="card-badge">🏔️</div>
+        <div class="card-title-wrap">
+          <div class="card-name">On Top of Mt. Etna</div>
+          <div class="card-tags"><span class="tag tag-paid">Paid</span><span class="tag tag-duration">⏱ ~5 hrs</span><span class="tag tag-strenuous">◆ Strenuous</span></div>
+        </div>
+        <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+      </div>
+      <div class="card-body">
+        <div class="card-body-inner">
+          <p class="card-desc">Scenic journey up Mt. Etna, one of the world's most active volcanoes. Go as high as conditions and weather allow on summit day.</p>
+          <div class="card-rec rec-consider">January weather may limit summit access — confirm conditions. The 4x4 Expedition is the better Etna option as it's designed for weather variability.</div>
+        </div>
+      </div>
+    </div>
+
+    <div id="exc-sicily-7" class="excursion-card paid" onclick="toggle(this)">
+      <div class="card-header">
+        <div class="card-badge">🏯</div>
+        <div class="card-title-wrap">
+          <div class="card-name">Milazzo & Its Castle</div>
+          <div class="card-tags"><span class="tag tag-paid">Paid</span><span class="tag tag-duration">⏱ ~4 hrs</span><span class="tag tag-moderate">◆ Moderate</span></div>
+        </div>
+        <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+      </div>
+      <div class="card-body">
+        <div class="card-body-inner">
+          <p class="card-desc">Seaside enclave with a dramatic castle that has protected Sicily for centuries. Less touristy than Taormina, genuinely local atmosphere.</p>
+          <div class="card-rec rec-skip">Skip — there are stronger options on this port day.</div>
+        </div>
+      </div>
+    </div>
+
+    <div id="exc-sicily-8" class="excursion-card paid" onclick="toggle(this)">
+      <div class="card-header">
+        <div class="card-badge">🏺</div>
+        <div class="card-title-wrap">
+          <div class="card-name">Ancient City of Tindari</div>
+          <div class="card-tags"><span class="tag tag-paid">Paid</span><span class="tag tag-duration">⏱ ~5 hrs</span><span class="tag tag-moderate">◆ Moderate</span></div>
+        </div>
+        <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+      </div>
+      <div class="card-body">
+        <div class="card-body-inner">
+          <p class="card-desc">Walk amid one of Sicily's most spectacular ancient cities while admiring sweeping vistas of the Tyrrhenian Sea. Greek ruins with extraordinary coastal panoramas.</p>
+          <div class="card-rec rec-consider">Off the tourist trail, less visited than Taormina or Etna. If you want ancient ruins without the crowds — and you like dramatic sea views — this is an underrated pick.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- CRETE -->
+<div id="port-crete" class="port-section">
+  <div class="port-header">
+    <div class="port-title">Crete (Souda Bay), Greece</div>
+    <div class="port-meta">
+      <span class="port-date">Sun Jan 3 · 8:00 AM – 5:00 PM</span>
+      <span class="weather-tag">63°F · Warmest port!</span>
+    </div>
+  </div>
+
+  <div class="excursion-group">
+    <div class="group-label picks">⭐ My Picks</div>
+
+    <div id="exc-crete-0" class="excursion-card pick" onclick="toggle(this)">
+      <div class="card-header">
+        <div class="card-badge">🚶</div>
+        <div class="card-title-wrap">
+          <div class="card-name">Scenic Chania by Foot</div>
+          <div class="card-tags"><span class="tag tag-free">Included</span><span class="tag tag-pick">⭐ Top Pick</span><span class="tag tag-duration">⏱ ~3 hrs</span><span class="tag tag-moderate">◆ Moderate</span></div>
+        </div>
+        <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+      </div>
+      <div class="card-body">
+        <div class="card-body-inner">
+          <p class="card-desc">Guided walk through vibrant Chania's Old Town — one of the oldest cities in Europe. Venetian harbor, Ottoman lighthouse, narrow medieval streets, and the Splantzia quarter. Sets you up perfectly to explore independently afterward.</p>
+          <div class="card-rec rec-pick">🏆 Perfect call. Free, gets you oriented, ends in the right part of the city to wander independently. After the tour: Patsouros cheese shop → Tamam lunch → olive oil tasting → back for afternoon tea.</div>
+          <div class="allergy-warning">⚠️ <span>Goat cheese everywhere in Crete, often unlabeled. Casey flag at every food stop after the tour. Chris enjoy freely.</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="excursion-group">
+    <div class="group-label paid">+ Optional Paid</div>
+
+    <div id="exc-crete-1" class="excursion-card paid" onclick="toggle(this)">
+      <div class="card-header">
+        <div class="card-badge">👑</div>
+        <div class="card-title-wrap">
+          <div class="card-name">The Palace of Knossos</div>
+          <div class="card-tags"><span class="tag tag-paid">Paid</span><span class="tag tag-note">Consider Adding</span><span class="tag tag-duration">⏱ ~5 hrs</span><span class="tag tag-moderate">◆ Moderate</span><span class="tag tag-duration">⏱ ~5 hrs</span><span class="tag tag-moderate">◆ Moderate</span></div>
+        </div>
+        <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+      </div>
+      <div class="card-body">
+        <div class="card-body-inner">
+          <p class="card-desc">Venture into the Cretan countryside to see the legendary palace of the Minoan civilization — the oldest civilization in Europe, predating ancient Greece by 1,500 years. Includes traditional food tasting of Cretan flavors.</p>
+          <div class="card-rec rec-yes">Genuinely unmissable if you're into ancient history. Knossos predates everything else on this trip. Could combine with Chania by Foot — morning guided walk, afternoon Knossos trip.</div>
+          <div class="allergy-warning">⚠️ <span>Traditional food tasting included — confirm nut-free options in advance. Cretan cuisine sometimes uses walnuts in mezze.</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div id="exc-crete-2" class="excursion-card paid" onclick="toggle(this)">
+      <div class="card-header">
+        <div class="card-badge">⛪</div>
+        <div class="card-title-wrap">
+          <div class="card-name">Agia Triada Monastery & Chania Old Town</div>
+          <div class="card-tags"><span class="tag tag-paid">Paid</span><span class="tag tag-duration">⏱ ~4.5 hrs</span><span class="tag tag-easy">◆ Easy</span></div>
+        </div>
+        <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+      </div>
+      <div class="card-body">
+        <div class="card-body-inner">
+          <p class="card-desc">Visit a historic working monastery still home to a Greek Orthodox monastic community, then Chania Old Town. The monastery is set in dramatic olive grove landscape on the Akrotiri peninsula.</p>
+          <div class="card-rec rec-consider">A more spiritual, contemplative experience. Good if you want something off the tourist trail. The monastery is genuinely active — not a museum piece.</div>
+        </div>
+      </div>
+    </div>
+
+    <div id="exc-crete-3" class="excursion-card paid" onclick="toggle(this)">
+      <div class="card-header">
+        <div class="card-badge">🕌</div>
+        <div class="card-title-wrap">
+          <div class="card-name">Arkadi Monastery & Rethymnon Old Town</div>
+          <div class="card-tags"><span class="tag tag-paid">Paid</span><span class="tag tag-duration">⏱ ~6 hrs</span><span class="tag tag-moderate">◆ Moderate</span></div>
+        </div>
+        <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+      </div>
+      <div class="card-body">
+        <div class="card-body-inner">
+          <p class="card-desc">Visit the haunting baroque Arkadi Monastery — site of one of the most dramatic events in Cretan history — and the quaint seaside village of Rethymnon with its Venetian fortress and Old Town.</p>
+          <div class="card-rec rec-consider">Arkadi has deep historical significance — Cretan rebels blew up the gunpowder store rather than surrender to Ottoman forces in 1866. Moving site. Rethymnon is charming. Good if you want to go beyond Chania.</div>
+        </div>
+      </div>
+    </div>
+
+    <div id="exc-crete-4" class="excursion-card paid" onclick="toggle(this)">
+      <div class="card-header">
+        <div class="card-badge">🏺</div>
+        <div class="card-title-wrap">
+          <div class="card-name">Aptera & Cretan Chania</div>
+          <div class="card-tags"><span class="tag tag-paid">Paid</span><span class="tag tag-duration">⏱ ~4.5 hrs</span><span class="tag tag-moderate">◆ Moderate</span></div>
+        </div>
+        <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+      </div>
+      <div class="card-body">
+        <div class="card-body-inner">
+          <p class="card-desc">Visit the archaeological site of ancient Aptera — a Minoan city with Roman baths, Byzantine church, and sweeping bay views — then explore Chania Old Town.</p>
+          <div class="card-rec rec-consider">Combines archaeology with Chania. Less well-known than Knossos but equally interesting. Good alternative if Knossos is sold out.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- EPHESUS -->
+<div id="port-ephesus" class="port-section">
+  <div class="port-header">
+    <div class="port-title">Ephesus (Kuşadası), Turkey</div>
+    <div class="port-meta">
+      <span class="port-date">Mon Jan 4 · 8:00 AM – 5:00 PM</span>
+      <span class="weather-tag">55°F · Low rain risk</span>
+    </div>
+  </div>
+
+  <div class="excursion-group">
+    <div class="group-label picks">⭐ My Picks</div>
+
+    <div id="exc-ephesus-0" class="excursion-card pick" onclick="toggle(this)">
+      <div class="card-header">
+        <div class="card-badge">🏛️</div>
+        <div class="card-title-wrap">
+          <div class="card-name">Wonders of the Ancient World</div>
+          <div class="card-tags"><span class="tag tag-pick">⭐ Top Pick</span><span class="tag tag-paid">Paid</span><span class="tag tag-duration">⏱ ~5 hrs</span><span class="tag tag-moderate">◆ Moderate</span></div>
+        </div>
+        <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+      </div>
+      <div class="card-body">
+        <div class="card-body-inner">
+          <p class="card-desc">Witness one of Turkey's great archaeological finds and see the finest artifacts of Ephesus — including the Ephesus Archaeological Museum with its extraordinary collection of sculptures, friezes, and everyday objects from the ancient world.</p>
+          <div class="card-rec rec-pick">🏆 The right call. Goes beyond the standard ruins walk to include the artifacts — the context makes everything more meaningful. Library of Celsus + museum = the complete Ephesus experience.</div>
+          <div class="allergy-warning">⚠️ <span>Wear sneakers — wet marble at Ephesus is genuinely hazardous. Sorel boots are the right call today.</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="excursion-group">
+    <div class="group-label free">✓ Included Free</div>
+
+    <div id="exc-ephesus-1" class="excursion-card free" onclick="toggle(this)">
+      <div class="card-header">
+        <div class="card-badge">🚶</div>
+        <div class="card-title-wrap">
+          <div class="card-name">Ancient Ephesus</div>
+          <div class="card-tags"><span class="tag tag-free">Included</span><span class="tag tag-duration">⏱ ~4 hrs</span><span class="tag tag-moderate">◆ Moderate</span></div>
+        </div>
+        <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+      </div>
+      <div class="card-body">
+        <div class="card-body-inner">
+          <p class="card-desc">Walk the length of ancient Kuretes Street — the main avenue of Ephesus — past the Library of Celsus, the Great Theater (25,000 seats), the Temple of Hadrian, and the Fountain of Trajan. Standard guided walk of the main site.</p>
+          <div class="card-rec rec-consider">Solid free option if budget is a concern. Doesn't include the museum so you miss the artifact context. The paid Wonders excursion is worth the upgrade if you can.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="excursion-group">
+    <div class="group-label paid">+ Optional Paid</div>
+
+    <div id="exc-ephesus-2" class="excursion-card paid" onclick="toggle(this)">
+      <div class="card-header">
+        <div class="card-badge">🏠</div>
+        <div class="card-title-wrap">
+          <div class="card-name">Homes of the Ancient Roman Elite</div>
+          <div class="card-tags"><span class="tag tag-paid">Paid</span><span class="tag tag-note">Consider Adding</span><span class="tag tag-duration">⏱ ~5 hrs</span><span class="tag tag-moderate">◆ Moderate</span></div>
+        </div>
+        <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+      </div>
+      <div class="card-body">
+        <div class="card-body-inner">
+          <p class="card-desc">Go deeper into Ephesus with access to the Terrace Houses — the private residences of Ephesus's wealthy elite, with remarkably preserved frescoes, mosaics, and marble floors. Separate ticketed area within Ephesus.</p>
+          <div class="card-rec rec-yes">The Terrace Houses are the hidden gem of Ephesus — most visitors skip them. The frescoes are extraordinary and the level of preservation is unlike anything else at the site. If budget allows, do both this and Wonders.</div>
+        </div>
+      </div>
+    </div>
+
+    <div id="exc-ephesus-3" class="excursion-card paid" onclick="toggle(this)">
+      <div class="card-header">
+        <div class="card-badge">✝️</div>
+        <div class="card-title-wrap">
+          <div class="card-name">Biblical History & Beautiful Vistas</div>
+          <div class="card-tags"><span class="tag tag-paid">Paid</span><span class="tag tag-duration">⏱ ~5.5 hrs</span><span class="tag tag-moderate">◆ Moderate</span></div>
+        </div>
+        <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+      </div>
+      <div class="card-body">
+        <div class="card-body-inner">
+          <p class="card-desc">Visit the House of the Virgin Mary — a small stone house on Mt. Koressos where Mary is believed to have spent her final years, recognized by both the Catholic Church and Islam. Combined with Ephesus ruins and scenic vistas.</p>
+          <div class="card-rec rec-consider">Moving experience even if not religious — the site has a profound atmosphere and is visited by pilgrims of multiple faiths. Good if spirituality or history of early Christianity interests you.</div>
+        </div>
+      </div>
+    </div>
+
+    <div id="exc-ephesus-4" class="excursion-card paid" onclick="toggle(this)">
+      <div class="card-header">
+        <div class="card-badge">🏙️</div>
+        <div class="card-title-wrap">
+          <div class="card-name">Magnificent Miletus & Ancient Magnesia</div>
+          <div class="card-tags"><span class="tag tag-paid">Paid</span><span class="tag tag-duration">⏱ ~7 hrs</span><span class="tag tag-moderate">◆ Moderate</span></div>
+        </div>
+        <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+      </div>
+      <div class="card-body">
+        <div class="card-body-inner">
+          <p class="card-desc">Step back to the Bronze Age visiting Miletus — once one of ancient Greece's wealthiest cities — and Magnesia on the Maeander. Far less visited than Ephesus with a dramatically different atmosphere.</p>
+          <div class="card-rec rec-skip">Skip unless you're a dedicated classical antiquity enthusiast. Ephesus alone covers more than a full day — adding two more sites dilutes everything.</div>
+        </div>
+      </div>
+    </div>
+
+    <div id="exc-ephesus-5" class="excursion-card paid" onclick="toggle(this)">
+      <div class="card-header">
+        <div class="card-badge">🧑‍🍳</div>
+        <div class="card-title-wrap">
+          <div class="card-name">The Kitchen Table</div>
+          <div class="card-tags"><span class="tag tag-paid">Paid</span><span class="tag tag-allergy">🚨 Allergy Check</span></div>
+        </div>
+        <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+      </div>
+      <div class="card-body">
+        <div class="card-body-inner">
+          <p class="card-desc">Executive Chef-led culinary adventure at the Ephesus port — Turkish cuisine focus with market visit and hands-on cooking experience.</p>
+          <div class="card-rec rec-skip">Skip — Turkey is the highest nut-risk port on the entire trip. Nuts are in almost everything. Ephesus ruins are the priority here.</div>
+          <div class="allergy-warning">🚨 <span>HIGHEST NUT RISK PORT. Turkish cuisine uses nuts extensively — pistachios, walnuts, pine nuts in sauces, dips, and garnishes. Must have 100% confirmed nut-free menu before any food excursion here. Do NOT eat at any food stall without asking first.</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ATHENS -->
+<div id="port-athens" class="port-section">
+  <div class="port-header">
+    <div class="port-title">Athens (Piraeus), Greece</div>
+    <div class="port-meta">
+      <span class="port-date">Tue Jan 5 · 7:00 AM onward</span>
+      <span class="weather-tag">57°F · Higher rain risk</span>
+    </div>
+  </div>
+
+  <div class="excursion-group">
+    <div class="group-label picks">⭐ My Picks</div>
+
+    <div id="exc-athens-0" class="excursion-card pick" onclick="toggle(this)">
+      <div class="card-header">
+        <div class="card-badge">🏛️</div>
+        <div class="card-title-wrap">
+          <div class="card-name">Acropolis & Plaka District by Foot</div>
+          <div class="card-tags"><span class="tag tag-pick">⭐ Morning Pick</span><span class="tag tag-paid">Paid</span><span class="tag tag-duration">⏱ ~4 hrs</span><span class="tag tag-moderate">◆ Moderate</span></div>
+        </div>
+        <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+      </div>
+      <div class="card-body">
+        <div class="card-body-inner">
+          <p class="card-desc">Walk from the ancient Acropolis — the Parthenon, Erechtheion, Temple of Athena Nike — down through the winding streets of the Plaka district. Ancient and modern Athens in one experience, on foot, with a guide.</p>
+          <div class="card-rec rec-pick">🏆 Morning pick. Gets you to the Acropolis early before crowds build. After the guided portion ends in Plaka — Kostas souvlaki (opens 10:30 AM, cash only, closes ~3 PM) is right there. Perfect flow.</div>
+        </div>
+      </div>
+    </div>
+
+    <div id="exc-athens-1" class="excursion-card pick" onclick="toggle(this)">
+      <div class="card-header">
+        <div class="card-badge">🍷</div>
+        <div class="card-title-wrap">
+          <div class="card-name">Temple of Poseidon & Wine Tasting</div>
+          <div class="card-tags"><span class="tag tag-pick">⭐ Afternoon Pick</span><span class="tag tag-paid">Paid</span><span class="tag tag-duration">⏱ 5h 30m</span><span class="tag tag-easy">◆ Easy</span></div>
+        </div>
+        <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+      </div>
+      <div class="card-body">
+        <div class="card-body-inner">
+          <p class="card-desc">Drive along the dramatic Attic coast to Cape Sounion and the Temple of Poseidon — where Lord Byron carved his name in 1810. Perched on a cliff 200 feet above the Aegean. Return via a local wine tasting of Greek varieties.</p>
+          <div class="card-rec rec-pick">🏆 Casey's afternoon pick. Temple of Poseidon at sunset is one of the most photographed views in Greece. The wine tasting on the return seals a perfect final port day.</div>
+          <div class="allergy-warning">⚠️ <span>Wine tasting — confirm no nut-based appetizers or mezze accompany the tasting. Greek wine pairings sometimes include walnut-containing dishes.</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="excursion-group">
+    <div class="group-label free">✓ Included Free</div>
+
+    <div id="exc-athens-2" class="excursion-card free" onclick="toggle(this)">
+      <div class="card-header">
+        <div class="card-badge">🚌</div>
+        <div class="card-title-wrap">
+          <div class="card-name">Panoramic Athens & Archaeological Museum</div>
+          <div class="card-tags"><span class="tag tag-free">Included</span><span class="tag tag-duration">⏱ ~4 hrs</span><span class="tag tag-easy">◆ Easy</span></div>
+        </div>
+        <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+      </div>
+      <div class="card-body">
+        <div class="card-body-inner">
+          <p class="card-desc">Motor coach highlights of Athens — Panathenaic Stadium, Parliament, Constitution Square, Temple of Zeus — followed by the National Archaeological Museum, one of the world's great ancient art collections.</p>
+          <div class="card-rec rec-consider">The National Archaeological Museum alone is worth it — it's world-class. But the Acropolis & Plaka by foot is a better overall experience. Consider this only if you specifically want the museum over the Acropolis.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="excursion-group">
+    <div class="group-label paid">+ Optional Paid</div>
+
+    <div id="exc-athens-3" class="excursion-card paid" onclick="toggle(this)">
+      <div class="card-header">
+        <div class="card-badge">🏛️</div>
+        <div class="card-title-wrap">
+          <div class="card-name">The Acropolis of Athens & Temple of Poseidon</div>
+          <div class="card-tags"><span class="tag tag-paid">Paid</span><span class="tag tag-duration">⏱ ~8 hrs</span><span class="tag tag-moderate">◆ Moderate</span></div>
+        </div>
+        <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+      </div>
+      <div class="card-body">
+        <div class="card-body-inner">
+          <p class="card-desc">Combines both the Acropolis and the Temple of Poseidon in one long excursion — the two biggest Athens highlights in a single day trip.</p>
+          <div class="card-rec rec-consider">If you only want to book ONE excursion in Athens, this covers the most ground. But splitting into Acropolis & Plaka (morning) + Temple of Poseidon & Wine (afternoon) gives you more flexibility and the wine tasting.</div>
+        </div>
+      </div>
+    </div>
+
+    <div id="exc-athens-4" class="excursion-card paid" onclick="toggle(this)">
+      <div class="card-header">
+        <div class="card-badge">🚲</div>
+        <div class="card-title-wrap">
+          <div class="card-name">Athens by Electric Bike</div>
+          <div class="card-tags"><span class="tag tag-paid">Paid</span><span class="tag tag-note">Fun Option</span><span class="tag tag-duration">⏱ ~3.5 hrs</span><span class="tag tag-moderate">◆ Moderate</span></div>
+        </div>
+        <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+      </div>
+      <div class="card-body">
+        <div class="card-body-inner">
+          <p class="card-desc">Pedal past the highlights of ancient Athens on an electric bike — Acropolis, Temple of Zeus, Panathenaic Stadium, neighborhoods of Athens. Active, fun, different pace than a walking tour.</p>
+          <div class="card-rec rec-consider">Good for active travelers who want to cover ground without a bus. Given your gym background this suits your energy. Less in-depth than the walking tour but more fun and faster.</div>
+        </div>
+      </div>
+    </div>
+
+    <div id="exc-athens-5" class="excursion-card paid" onclick="toggle(this)">
+      <div class="card-header">
+        <div class="card-badge">🏺</div>
+        <div class="card-title-wrap">
+          <div class="card-name">Ancient Corinth & Canal</div>
+          <div class="card-tags"><span class="tag tag-paid">Paid</span><span class="tag tag-duration">⏱ ~7 hrs</span><span class="tag tag-moderate">◆ Moderate</span></div>
+        </div>
+        <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+      </div>
+      <div class="card-body">
+        <div class="card-body-inner">
+          <p class="card-desc">Day trip to ancient Corinth — one of antiquity's most powerful city-states — combined with the famous Corinth Canal, a 4-mile channel cut through solid rock connecting the Ionian and Aegean seas.</p>
+          <div class="card-rec rec-consider">The canal is a spectacular engineering sight. Good if you've already seen the Acropolis on a previous trip and want something different. First-timers should prioritize Athens proper.</div>
+        </div>
+      </div>
+    </div>
+
+    <div id="exc-athens-6" class="excursion-card paid" onclick="toggle(this)">
+      <div class="card-header">
+        <div class="card-badge">🍽️</div>
+        <div class="card-title-wrap">
+          <div class="card-name">A Taste of Athens</div>
+          <div class="card-tags"><span class="tag tag-paid">Paid</span><span class="tag tag-allergy">🚨 Allergy Check</span><span class="tag tag-duration">⏱ ~3 hrs</span><span class="tag tag-easy">◆ Easy</span></div>
+        </div>
+        <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+      </div>
+      <div class="card-body">
+        <div class="card-body-inner">
+          <p class="card-desc">Stroll through Athens sampling classic Greek dishes — souvlaki, spanakopita, loukoumades, local cheeses, olive oil, honey. Food walking tour of the city's culinary highlights.</p>
+          <div class="card-rec rec-consider">Could be great but high allergy risk in a food stall environment. If you do this, go with the group and confirm every item before eating.</div>
+          <div class="allergy-warning">🚨 <span>Greek meze and street food frequently contain walnuts, pine nuts in sauces and garnishes — often unlisted. Loukoumades sometimes topped with crushed walnuts. Casey: no feta or dairy items. Ask before every bite. Carry EpiPen visibly.</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div id="exc-athens-7" class="excursion-card paid" onclick="toggle(this)">
+      <div class="card-header">
+        <div class="card-badge">👨‍🍳</div>
+        <div class="card-title-wrap">
+          <div class="card-name">Traditional Greek Cooking Class</div>
+          <div class="card-tags"><span class="tag tag-paid">Paid</span><span class="tag tag-allergy">🚨 Allergy Check</span><span class="tag tag-duration">⏱ ~4 hrs</span><span class="tag tag-easy">◆ Easy</span></div>
+        </div>
+        <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+      </div>
+      <div class="card-body">
+        <div class="card-body-inner">
+          <p class="card-desc">Chef-led Mediterranean cooking class discovering the secrets of Greek cuisine — hands-on preparation of traditional dishes with local ingredients.</p>
+          <div class="card-rec rec-consider">Interesting but last port day might be better spent outdoors at the Acropolis or Temple of Poseidon. Keep if cooking is a priority for both of you.</div>
+          <div class="allergy-warning">🚨 <span>Confirm complete nut-free menu and dairy-free options for Casey before booking. Greek cooking uses walnuts in many sauces and dairy in almost everything.</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div id="exc-athens-8" class="excursion-card paid" onclick="toggle(this)">
+      <div class="card-header">
+        <div class="card-badge">💃</div>
+        <div class="card-title-wrap">
+          <div class="card-name">Greek Heritage, Traditional Dinner & Folk Show</div>
+          <div class="card-tags"><span class="tag tag-paid">Paid</span><span class="tag tag-allergy">⚠️ Allergy Check</span><span class="tag tag-duration">⏱ ~5 hrs</span><span class="tag tag-easy">◆ Easy</span></div>
+        </div>
+        <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+      </div>
+      <div class="card-body">
+        <div class="card-body-inner">
+          <p class="card-desc">Explore past professions, sample local delights, and enjoy a traditional Greek dance performance. Cultural evening experience combining food and folklore.</p>
+          <div class="card-rec rec-skip">Skip — you're doing dinners on the ship every night. This conflicts with that plan and runs into ship dinner hours.</div>
+          <div class="allergy-warning">⚠️ <span>Traditional dinner — confirm nut-free and dairy-free for Casey if reconsidering.</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div id="exc-athens-9" class="excursion-card paid" onclick="toggle(this)">
+      <div class="card-header">
+        <div class="card-badge">🔍</div>
+        <div class="card-title-wrap">
+          <div class="card-name">The Full Acropolis Experience</div>
+          <div class="card-tags"><span class="tag tag-paid">Paid</span><span class="tag tag-duration">⏱ ~4.5 hrs</span><span class="tag tag-strenuous">◆ Strenuous</span></div>
+        </div>
+        <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+      </div>
+      <div class="card-body">
+        <div class="card-body-inner">
+          <p class="card-desc">Deep-dive into the Acropolis — site AND the Acropolis Museum, with extended time and expert narration. More thorough than the standard Acropolis & Plaka tour.</p>
+          <div class="card-rec rec-consider">Good if you're serious history enthusiasts who want maximum Acropolis time. The Acropolis Museum alone is spectacular — the original Parthenon sculptures recovered from Lord Elgin are here.</div>
+        </div>
+      </div>
+    </div>
+
+    <div id="exc-athens-10" class="excursion-card paid" onclick="toggle(this)">
+      <div class="card-header">
+        <div class="card-badge">🏛️</div>
+        <div class="card-title-wrap">
+          <div class="card-name">The New Acropolis Museum & Plaka District</div>
+          <div class="card-tags"><span class="tag tag-paid">Paid</span><span class="tag tag-duration">⏱ ~4 hrs</span><span class="tag tag-moderate">◆ Moderate</span></div>
+        </div>
+        <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+      </div>
+      <div class="card-body">
+        <div class="card-body-inner">
+          <p class="card-desc">In-depth view of Athens via Piraeus to the Acropolis Museum, with a local guide, ending in the Plaka district for independent exploration.</p>
+          <div class="card-rec rec-consider">Museum-first approach. The Acropolis Museum is world-class — designed by Bernard Tschumi with glass floors showing excavations beneath. Good if you prefer museum depth over the hilltop site itself.</div>
+        </div>
+      </div>
+    </div>
+
+    <div id="exc-athens-11" class="excursion-card paid" onclick="toggle(this)">
+      <div class="card-header">
+        <div class="card-badge">🔮</div>
+        <div class="card-title-wrap">
+          <div class="card-name">Delphi & the Oracle</div>
+          <div class="card-tags"><span class="tag tag-paid">Paid</span><span class="tag tag-note">Long Day</span><span class="tag tag-duration">⏱ ~9 hrs</span><span class="tag tag-strenuous">◆ Strenuous</span></div>
+        </div>
+        <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+      </div>
+      <div class="card-body">
+        <div class="card-body-inner">
+          <p class="card-desc">Visit Mt. Parnassus and Delphi — the most sacred site in ancient Greece, where the Oracle of Apollo delivered prophecies that changed the course of nations. The sanctuary, temple, theater, and museum are all extraordinary.</p>
+          <div class="card-rec rec-skip">Skip — 3+ hours each way from Athens. Would consume your entire last port day with driving. Delphi deserves a dedicated trip, not a cruise day visit. Save it for a dedicated Greece trip.</div>
+        </div>
+      </div>
+    </div>
+
+    <div id="exc-athens-12" class="excursion-card paid" onclick="toggle(this)">
+      <div class="card-header">
+        <div class="card-badge">🌊</div>
+        <div class="card-title-wrap">
+          <div class="card-name">Beautiful Coastline & Ancient Wonders</div>
+          <div class="card-tags"><span class="tag tag-paid">Paid</span><span class="tag tag-duration">⏱ ~5 hrs</span><span class="tag tag-easy">◆ Easy</span></div>
+        </div>
+        <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+      </div>
+      <div class="card-body">
+        <div class="card-body-inner">
+          <p class="card-desc">Stunning natural beauty of Greece's Attic coast combined with exploration of ancient city remains. Scenic coastal drive with archaeological stops.</p>
+          <div class="card-rec rec-skip">The Temple of Poseidon & Wine Tasting covers the coastal experience better and adds the wine tasting. Skip this in favor of that.</div>
+        </div>
+      </div>
+    </div>
+
+    <div id="exc-athens-13" class="excursion-card paid" onclick="toggle(this)">
+      <div class="card-header">
+        <div class="card-badge">🔒</div>
+        <div class="card-title-wrap">
+          <div class="card-name">Private: Acropolis & Plaka District by Foot</div>
+          <div class="card-tags"><span class="tag tag-paid">Paid</span><span class="tag tag-note">Small Group</span><span class="tag tag-duration">⏱ ~4 hrs</span><span class="tag tag-moderate">◆ Moderate</span></div>
+        </div>
+        <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+      </div>
+      <div class="card-body">
+        <div class="card-body-inner">
+          <p class="card-desc">Same Acropolis & Plaka experience in a private small group setting. More flexibility, personalized pace, and intimate guide attention.</p>
+          <div class="card-rec rec-consider">Worth it if the standard tour is heavily booked and you want guaranteed access. Private also means you can ask more questions and linger longer at your favorite spots.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+</div><!-- end content -->
+</div>
+
+<script>
+// ── MASTER PANEL SWITCHER ────────────────────────────────
+function showPanel(name) {
+  document.querySelectorAll('.app-panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.top-nav-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('panel-' + name).classList.add('active');
+  event.target.classList.add('active');
+  window.scrollTo(0, 0);
+}
+
+// ── TRIP GUIDE TABS ──────────────────────────────────────
+
+function showTab(name) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('tab-' + name).classList.add('active');
+  event.target.classList.add('active');
+  window.scrollTo(0, 0);
+}
+
+
+// ── EXCURSION PORT TABS ──────────────────────────────────
+
+function toggle(card) {
+  card.classList.toggle('open');
+}
+
+function showPort(name) {
+  document.querySelectorAll('.port-section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.port-tab').forEach(b => b.classList.remove('active'));
+  document.getElementById('port-' + name).classList.add('active');
+  event.target.classList.add('active');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+
+// ── INDEX FILTER ─────────────────────────────────────────
+
+function filterExc(type, btn) {
+  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+
+  const rows = document.querySelectorAll('.exc-row');
+  let showing = 0;
+
+  rows.forEach(row => {
+    const dataType = row.getAttribute('data-type') || '';
+    if (type === 'all') {
+      row.classList.remove('hidden');
+      showing++;
+    } else if (type === 'pick' && dataType.includes('pick')) {
+      row.classList.remove('hidden'); showing++;
+    } else if (type === 'free' && dataType.includes('free')) {
+      row.classList.remove('hidden'); showing++;
+    } else if (type === 'allergy' && dataType.includes('allergy')) {
+      row.classList.remove('hidden'); showing++;
+    } else if (type === 'easy' && dataType.includes('easy')) {
+      row.classList.remove('hidden'); showing++;
+    } else if (type === 'strenuous' && dataType.includes('strenuous')) {
+      row.classList.remove('hidden'); showing++;
+    } else {
+      row.classList.add('hidden');
+    }
+  });
+
+  document.getElementById('showing-count').textContent = `Showing ${showing} excursion${showing !== 1 ? 's' : ''}`;
+}
+
+// Smooth scroll to anchor on page load if hash present
+window.addEventListener('load', () => {
+  if (window.location.hash) {
+    const el = document.querySelector(window.location.hash);
+    if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+});
+
+
+// ── INDEX → DETAIL DEEP LINK ─────────────────────────────
+// When clicking an excursion in the index, switch to detail panel
+// and scroll to the right card
+document.addEventListener('click', function(e) {
+  const row = e.target.closest('.exc-row');
+  if (!row) return;
+  e.preventDefault();
+
+  const href = row.getAttribute('href') || '';
+  const hash = href.split('#')[1];
+  if (!hash) return;
+
+  // Switch to excursion detail panel
+  document.querySelectorAll('.app-panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.top-nav-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('panel-exc').classList.add('active');
+  document.querySelector('.top-nav-btn:nth-child(3)').classList.add('active');
+
+  // Determine port from hash (exc-naples-0 → naples)
+  const parts = hash.split('-');
+  const port = parts[1];
+
+  // Switch to correct port tab in excursion detail
+  if (port) {
+    document.querySelectorAll('.port-section').forEach(s => s.classList.remove('active'));
+    document.querySelectorAll('.port-tab').forEach(b => b.classList.remove('active'));
+    const portSection = document.getElementById('port-' + port);
+    if (portSection) portSection.classList.add('active');
+    const portTab = document.querySelector('.port-tab[onclick*="' + port + '"]');
+    if (portTab) portTab.classList.add('active');
+  }
+
+  // Scroll to card and open it
+  setTimeout(() => {
+    const card = document.getElementById(hash);
+    if (card) {
+      card.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      if (!card.classList.contains('open')) {
+        card.classList.add('open');
+      }
+    }
+  }, 100);
+});
+</script>
+
+</body>
+</html>
